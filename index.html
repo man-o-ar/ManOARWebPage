@@ -7,10 +7,22 @@
 <meta name="description" content="Man'O'AR conçoit des dispositifs de réalité augmentée et mixte pour la médiation du patrimoine maritime : navires immersifs, Naviscope, animations en musée et en événement.">
 <link rel="icon" type="image/png" sizes="128x128" href="./assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<!-- Police du site : Archivo, auto-hebergee (voir assets/fonts/archivo.css).
+     Chargee depuis le <head> pour qu'elle soit disponible des le premier rendu,
+     sans attendre le boot JS ni un CDN tiers. -->
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo-latin.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/fonts/archivo.css">
+<style>
+  /* Jetons typographiques declares des le <head> : le design system (styles.css)
+     est injecte plus tard par le runtime, sans ce filet var(--font-body) serait
+     invalide pendant le boot et la page s'afficherait en serif systeme. */
+  :root {
+    --font-heading: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-heading-weight: 800;
+  }
+  html, body { font-family: var(--font-body); }
+</style>
 <link rel="canonical" href="https://manoar.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Man'O'AR — Expériences immersives et médiation patrimoniale">
@@ -68,9 +80,7 @@
   .moar-snap { scroll-snap-type: y proximity; }
   .moar-chapter { scroll-snap-align: start; }
   .moar-dot-label { opacity: 0; transform: translateX(8px); transition: opacity .25s, transform .25s; }
-  .moar-dot:hover .moar-dot-label { opacity: 1; transform: none; }
   .moar-dot-mark { width: 12px; height: 3px; background: #b7b3b3; transition: width .3s cubic-bezier(.76,0,.24,1), background .3s; }
-  .moar-dot:hover .moar-dot-mark { background: var(--color-text); }
   .moar-dot[aria-current="true"] .moar-dot-mark { width: 32px; background: var(--color-accent); }
   .moar-map .leaflet-tile-pane { filter: grayscale(1) invert(.92) brightness(.85) contrast(1.05) hue-rotate(185deg); }
   .moar-map .leaflet-container { background: #101010; font-family: var(--font-body); }
@@ -96,10 +106,7 @@
   .moar-seam { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s cubic-bezier(.76,0,.24,1); z-index: 3; }
   .moar-seam.in { transform: none; }
   .moar-kw, .moar-nx { transition: background-color .35s ease, color .35s ease; }
-  .moar-h1line:hover .moar-kw { background-color: transparent !important; color: #fff !important; }
-  .moar-h1line:hover .moar-nx { background-color: #fff !important; color: #05070d !important; }
   .moar-hero-img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-  .moar-hero-img:hover { transform: scale(1.04); }
   .moar-sitetable { container-type: inline-size; }
   @container (max-width: 720px) {
     .moar-sitehead { display: none !important; }
@@ -111,15 +118,11 @@
     #accueil > .moar-hero-img { margin-right: 0 !important; }
   }
   .moar-chapter:not(#accueil) { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
-  .moar-card:hover .moar-card-img, .moar-hero-img:hover > img { will-change: transform; }
   .moar-card-img, .moar-hero-img > img { backface-visibility: hidden; }
   .moar-rail { scrollbar-width: none; }
   .moar-rail::-webkit-scrollbar { display: none; }
   .moar-card { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
-  .moar-card:hover { transform: translateY(-6px); }
-  .moar-card:hover .moar-card-img { transform: scale(1.06); filter: grayscale(0) saturate(1.05) contrast(1.02); }
   .moar-card:focus-visible .moar-card-img { filter: grayscale(0) saturate(1.05) contrast(1.02); }
-  .moar-card:hover .moar-card-title { color: var(--color-accent); }
   .moar-card-img { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .55s ease; filter: grayscale(1); }
   .moar-panel-body h3 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(19px,1.7vw,24px); letter-spacing: -.02em; color: #fff; margin: 34px 0 12px; }
   .moar-panel-body h3:first-child { margin-top: 0; }
@@ -129,6 +132,86 @@
   @keyframes moar-veil-in { from { opacity: 0 } to { opacity: 1 } }
   @keyframes moar-drift { from { transform: translate3d(0,0,0) } to { transform: translate3d(0,-14px,0) } }
   @keyframes moar-marquee { from { transform: translate3d(0,0,0) } to { transform: translate3d(-50%,0,0) } }
+  /* ══════════════════════════════════════════════════════════════════════
+     SURVOL — reserve aux pointeurs fins
+     Sur ecran tactile, un simple tap « colle » l'etat :hover sur la carte
+     touchee : le filtre grayscale sautait definitivement et la mise en avant
+     restait bloquee. Ces effets sont donc conditionnes a (hover: hover), ce
+     qui laisse le rendu desktop strictement identique.
+     ══════════════════════════════════════════════════════════════════════ */
+  @media (hover: hover) and (pointer: fine) {
+    .moar-dot:hover .moar-dot-label { opacity: 1; transform: none; }
+    .moar-dot:hover .moar-dot-mark { background: var(--color-text); }
+    .moar-h1line:hover .moar-kw { background-color: transparent !important; color: #fff !important; }
+    .moar-h1line:hover .moar-nx { background-color: #fff !important; color: #05070d !important; }
+    .moar-hero-img:hover { transform: scale(1.04); }
+    .moar-card:hover { transform: translateY(-6px); }
+    .moar-card:hover .moar-card-title { color: var(--color-accent); }
+    .moar-card:hover .moar-card-img { transform: scale(1.06); filter: grayscale(0) saturate(1.05) contrast(1.02); }
+    .moar-card:hover .moar-card-img, .moar-hero-img:hover > img { will-change: transform; }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     RESPONSIVE — petits ecrans
+     Le gabarit repose sur des styles inline generes par l'editeur visuel ;
+     les surcharges ci-dessous portent donc !important la ou elles doivent
+     reprendre la main sur un style inline. Tout est regroupe ici pour rester
+     lisible : une seule zone a relire pour comprendre le comportement mobile.
+     ══════════════════════════════════════════════════════════════════════ */
+
+  /* Accueil — le calage fin de la colonne de texte (chevauchement de l'image)
+     n'a de sens qu'en deux colonnes ; en dessous, la colonne redevient fluide. */
+  @media (min-width: 1101px) {
+    .moar-hero-copy { height: 715px; left: 30px; top: 80px; }
+  }
+
+  @media (max-width: 1100px) {
+    /* L'image du pirate n'est plus tiree hors piste et reprend une hauteur
+       proportionnee a l'ecran plutot que le plancher fixe de 320px. */
+    #accueil > .moar-hero-img { min-height: min(52svh, 420px) !important; }
+    #accueil > .moar-hero-img > img { object-position: 50% 30%; }
+  }
+
+  /* Le seuil mobile est cale sur le matchMedia('(min-width: 900px)') du
+     composant : a 900px exactement c'est encore la version desktop. */
+  @media (max-width: 899.98px) {
+    /* Menu mobile : jamais plus haut que l'espace disponible sous la barre,
+       defilable si besoin, et sans propager le scroll a la page. */
+    .moar-mobilenav {
+      max-height: calc(100svh - 76px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Titres : retour a la ligne naturel, aucun mot ne peut deborder. */
+    .moar-chapter h1,
+    .moar-chapter h2,
+    .moar-chapter h3 { overflow-wrap: break-word; hyphens: auto; }
+
+    /* Contact — le <br> apres « un lieu » sert la composition desktop mais
+       laisse une premiere ligne trop longue sur mobile. Neutralise, le titre
+       se repartit naturellement (text-wrap: balance) sur deux lignes pleines.
+       Les <br> de « Nos points / d'ancrage » et « Retrouvez-nous / sur les
+       reseaux » sont conserves : ils produisent deja de bonnes coupures. */
+    #contact h2 br { display: none; }
+
+    /* Ou nous trouver — la carte passe sous le tableau : la bordure
+       structurante doit suivre le changement d'axe. */
+    #carte > .moar-map { border-left: 0 !important; border-top: 2px solid #2b2b2b; min-height: 320px !important; }
+  }
+
+  @media (max-width: 480px) {
+    /* Tres petits ecrans : on resserre l'echelle typographique des titres
+       pour garder deux a trois mots par ligne plutot qu'un seul. */
+    #entreprise h2 { font-size: clamp(30px, 8.4vw, 38px) !important; }
+    #expertise h2,
+    #reseaux h2 { font-size: clamp(28px, 8vw, 34px) !important; }
+    #experiences h2 { font-size: clamp(30px, 8.6vw, 38px) !important; }
+    #contact h2 { font-size: clamp(28px, 8vw, 34px) !important; }
+    #contact p[data-reveal] { font-size: clamp(17px, 4.8vw, 20px) !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; scroll-snap-type: none !important; }
     .moar-armed [data-reveal], .moar-armed [data-rule], .moar-armed [data-anim], .moar-armed [data-anim] > img, .moar-seam { opacity: 1 !important; clip-path: none !important; transform: none !important; transition: none !important; }
@@ -163,13 +246,13 @@
       </sc-if>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <nav style="border-top: 2px solid var(--color-divider); background: var(--color-bg); display: flex; flex-direction: column">
-        <a href="#entreprise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: 18px clamp(20px,5vw,72px); border-bottom: 1px solid var(--color-divider)">L'entreprise</a>
-        <a href="#expertise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: 18px clamp(20px,5vw,72px); border-bottom: 1px solid var(--color-divider)">Expertise</a>
-        <a href="#experiences" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: 18px clamp(20px,5vw,72px); border-bottom: 1px solid var(--color-divider)">Expériences immersives</a>
-        <a href="#reseaux" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: 18px clamp(20px,5vw,72px); border-bottom: 1px solid var(--color-divider)">Fil d'actus</a>
-        <a href="#carte" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: 18px clamp(20px,5vw,72px); border-bottom: 1px solid var(--color-divider)">Où nous trouver</a>
-        <a href="#contact" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--color-accent); padding: 18px clamp(20px,5vw,72px)">Contact</a>
+      <nav class="moar-mobilenav" style="border-top: 2px solid var(--color-divider); background: var(--color-bg); display: flex; flex-direction: column">
+        <a href="#entreprise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">L'entreprise</a>
+        <a href="#expertise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Expertise</a>
+        <a href="#experiences" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Expériences immersives</a>
+        <a href="#reseaux" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Fil d'actus</a>
+        <a href="#carte" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Où nous trouver</a>
+        <a href="#contact" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--color-accent); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px)">Contact</a>
       </nav>
     </sc-if>
   </header>
@@ -188,15 +271,15 @@
   <section class="moar-chapter" id="accueil" data-screen-label="Accueil" style="position: relative; min-height: 100svh; background: #05070d; color: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: stretch; padding-top: 76px">
     <div class="moar-hero-img" style="position: relative; min-height: 320px; margin-right: clamp(-140px,-8vw,-24px); z-index: 0">
       <img src="./assets/img/hero-capitaine-casque-xr.png" fetchpriority="high" decoding="async" alt="Capitaine coiffé d'un bicorne portant des jumelles de réalité augmentée" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; animation: moar-drift 9s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 34%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%), linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 34%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%), linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); mask-composite: intersect">
-    </div><div style="padding: clamp(40px,6vw,88px) clamp(20px,5vw,72px); display: flex; flex-direction: column; justify-content: center; gap: 28px; container-type: inline-size; min-width: 0; position: relative; z-index: 1; width: 787px; height: 715px; left: 30px; top: 80px">
-      <div data-reveal="" style="display: inline-flex; align-self: flex-start; margin-bottom: clamp(24px,4vw,64px)">
-        <img src="./assets/brand/logo-manoar-blanc.png" alt="Man'O'AR" style="height: auto; width: min(542px, 100%); display: block">
+    </div><div class="moar-hero-copy" style="padding: clamp(40px,6vw,88px) clamp(20px,5vw,72px); display: flex; flex-direction: column; justify-content: center; gap: 28px; container-type: inline-size; min-width: 0; position: relative; z-index: 1; width: 100%; max-width: 787px">
+      <div data-reveal="" style="display: flex; align-self: stretch; max-width: 100%; margin-bottom: clamp(24px,4vw,64px)">
+        <img class="moar-hero-logo" src="./assets/brand/logo-manoar-blanc.png" alt="Man'O'AR" style="width: 542px; max-width: 100%; height: auto; display: block">
       </div>
       <h1 style="margin: 0; font-family: var(--font-heading); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; align-self: stretch">
-        <span class="moar-h1line" style="display: block; font-size: min(50px, 5.2vw); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">USING</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">ROBOTS</span></span>
-        <span class="moar-h1line" style="display: block; font-size: min(50px, 5.2vw); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">IMPORT</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">AR / VR</span></span>
-        <span class="moar-h1line" style="display: block; font-size: min(50px, 5.2vw); white-space: nowrap"><span class="moar-kw" style="background-color: rgb(200, 0, 70); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">INCLUDE</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">HISTORY</span></span>
-        <span class="moar-h1line" style="display: block; font-size: min(50px, 5.2vw); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">BUILD</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">GAMES</span></span>
+        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">USING</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">ROBOTS</span></span>
+        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">IMPORT</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">AR / VR</span></span>
+        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: rgb(200, 0, 70); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">INCLUDE</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">HISTORY</span></span>
+        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">BUILD</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">GAMES</span></span>
       </h1>
       
       <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
@@ -217,11 +300,11 @@
         <span style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #C80046">ENTREPRISE</span>
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: var(--color-divider); margin: 0 0 clamp(32px,5vw,64px)">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px,5vw,80px); align-items: center">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(32px,5vw,80px); align-items: center">
         <div>
-          <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,4.6vw,72px); line-height: .98; letter-spacing: -.03em; margin: 0 0 24px; text-wrap: balance; color: #193296; width: 685px; height: 218px">Créateur d'expériences immersives</h2>
+          <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,4.6vw,72px); line-height: .98; letter-spacing: -.03em; margin: 0 0 24px; text-wrap: balance; color: #193296; max-width: 685px">Créateur d'expériences immersives</h2>
           <div data-reveal="" style="font-size: clamp(15px,1.15vw,17px); line-height: 1.7; max-width: 60ch; color: var(--color-neutral-800); text-wrap: pretty; hyphens: auto; display: flex; flex-direction: column; gap: 1em"><p style="margin: 0; text-align: justify">Depuis 2021, <b>Man’O’AR</b> conjugue robotique et informatique spatiale pour accompagner la médiation du patrimoine maritime par l’expérience immersive.</p><p style="margin: 0; text-align: justify"><b>Man’O’AR</b> est par ailleurs le nom donné à notre projet phare : le développement de navires immersifs miniatures, motorisés et connectés, pilotables en immersion depuis des casques de réalité mixte combinant réalité augmentée et réalité virtuelle.</p></div>
-          <p data-reveal="" style="margin: 22px 0 0; font-size: 13px; line-height: 1.6; max-width: 58ch; color: var(--color-neutral-600); font-style: italic; text-align: justify; width: 506px; height: 69px">* Le nom <b>Man’O’AR</b> fait référence aux « <b>Man’O’War</b> », vaisseaux amiraux des flottes militaires des XVIIe et XVIIIe siècles. <br>Le « <b>A.R</b> » souligne l’usage de la réalité augmentée (<b>A</b>ugmented <b>R</b>eality).</p>
+          <p data-reveal="" style="margin: 22px 0 0; font-size: 13px; line-height: 1.6; max-width: 58ch; color: var(--color-neutral-600); font-style: italic; text-align: justify">* Le nom <b>Man’O’AR</b> fait référence aux « <b>Man’O’War</b> », vaisseaux amiraux des flottes militaires des XVIIe et XVIIIe siècles. <br>Le « <b>A.R</b> » souligne l’usage de la réalité augmentée (<b>A</b>ugmented <b>R</b>eality).</p>
           
           <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px">
             
@@ -245,9 +328,9 @@
         <span style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #C80046">EXPERTISE</span>
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: var(--color-divider); margin: 0 0 clamp(28px,4vw,40px)">
-      <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,4.2vw,64px); line-height: .98; letter-spacing: -.03em; margin: 0 0 clamp(28px,4vw,52px); max-width: 22ch; text-wrap: balance; color: #193296; width: 892px; height: 135px">Conception, développement &amp; exploitation</h2>
+      <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,4.2vw,64px); line-height: .98; letter-spacing: -.03em; margin: 0 0 clamp(28px,4vw,52px); max-width: 22ch; text-wrap: balance; color: #193296">Conception, développement &amp; exploitation</h2>
     </div>
-    <div style="max-width: 1440px; margin: 0 auto; width: 100%; border-top: 2px solid var(--color-divider); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+    <div style="max-width: 1440px; margin: 0 auto; width: 100%; border-top: 2px solid var(--color-divider); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))">
       <article data-reveal="" style="border-right: 2px solid var(--color-divider); border-bottom: 2px solid var(--color-divider)">
         <div data-anim="frame" data-reveal="" style="aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-surface); border-bottom: 2px solid var(--color-divider)">
           <img src="./assets/img/expertise-casque-realite-mixte.jpg" alt="Flotte en réalité augmentée sur le bassin du Vieux-Port de La Rochelle" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
@@ -291,7 +374,7 @@
       <hr data-rule="" style="height: 2px; border: 0; background: #2b2b2b; margin: 0 0 clamp(24px,3vw,36px)">
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: clamp(24px,4vw,56px); margin-bottom: clamp(32px,4vw,52px)">
         <div style="min-width: 0">
-          <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,5.4vw,86px); line-height: .94; letter-spacing: -.04em; margin: 0 0 20px; color: #fff; max-width: 16ch; width: 873px; height: 257px">Des expériences consacrées au patrimoine maritime.</h2>
+          <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,5.4vw,86px); line-height: .94; letter-spacing: -.04em; margin: 0 0 20px; color: #fff; max-width: 16ch">Des expériences consacrées au patrimoine maritime.</h2>
           
         </div>
         <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
@@ -375,7 +458,7 @@
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: var(--color-divider); margin: 0 0 clamp(24px,3vw,36px)">
       <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: clamp(24px,3.5vw,40px)">
-        <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,4.2vw,64px); line-height: .98; letter-spacing: -.03em; margin: 0; color: #193296; width: 490px; height: 135px">Retrouvez-nous <br>sur les réseaux</h2>
+        <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,4.2vw,64px); line-height: .98; letter-spacing: -.03em; margin: 0; color: #193296; max-width: 490px">Retrouvez-nous <br>sur les réseaux</h2>
         <div data-reveal="" style="display: flex; gap: 20px; align-items: center">
           <a href="https://www.instagram.com/man_o_ar" target="_blank" rel="noopener" style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--color-accent); color: var(--color-text); padding-bottom: 4px" style-hover="color: var(--color-accent-700)">Instagram</a>
           <a href="https://www.facebook.com/sas.ManOAR" target="_blank" rel="noopener" style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--color-accent); color: var(--color-text); padding-bottom: 4px" style-hover="color: var(--color-accent-700)">Facebook</a>
@@ -422,7 +505,7 @@
     </div>
   </section>
 
-  <section class="moar-chapter" id="carte" data-screen-label="Où nous trouver" style="position: relative; min-height: 100svh; background: #0a0a0a; color: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: stretch; border-top: 2px solid #2b2b2b">
+  <section class="moar-chapter" id="carte" data-screen-label="Où nous trouver" style="position: relative; min-height: 100svh; background: #0a0a0a; color: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: stretch; border-top: 2px solid #2b2b2b">
     <div class="moar-seam" data-seam=""></div>
     <div style="padding: clamp(96px,11vw,150px) clamp(20px,5vw,72px) clamp(56px,7vw,110px); display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0">
       <div data-anim="wipe" data-reveal="" style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px">
@@ -430,7 +513,7 @@
         <span style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #C80046">OÙ NOUS TROUVER</span>
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: #2b2b2b; margin: 0 0 clamp(24px,3vw,36px)">
-      <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: min(96px, 13cqw, 9vw); line-height: .92; letter-spacing: -.045em; margin: 0 0 24px; color: #fff; width: 652px; height: 195px">Nos points <br>d'ancrage</h2>
+      <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: min(96px, 13cqw, 9vw); line-height: .92; letter-spacing: -.045em; margin: 0 0 24px; color: #fff; max-width: 652px">Nos points <br>d'ancrage</h2>
       <p data-reveal="" style="margin: 0 0 clamp(24px,3vw,36px); font-size: 15px; line-height: 1.7; color: #c9c9c9; max-width: 48ch; text-align: justify">Atelier, sites d’animation et lieux partenaires. Sélectionnez une ligne du tableau pour localiser le site sur la carte.</p>
       <div class="moar-sitetable" style="border: 2px solid #2b2b2b; overflow: hidden">
         <div class="moar-sitehead" style="display: grid; grid-template-columns: 1.4fr 1fr minmax(0, 110px) minmax(0, 150px); gap: 0; background: #161616; border-bottom: 2px solid #2b2b2b; font-family: var(--font-heading); font-weight: 800; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8f8f8f">
@@ -466,10 +549,10 @@
         <span style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #fff">Contact</span>
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: rgba(255,255,255,.5); margin: 0 0 clamp(32px,5vw,56px)">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px,5vw,72px); align-items: end">
-        <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,5.2vw,80px); line-height: .97; letter-spacing: -.03em; margin: 0; text-wrap: balance; color: #fff; width: 620px; height: 255px">Une histoire ou un lieu <br>à valoriser ?</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(32px,5vw,72px); align-items: end">
+        <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,5.2vw,80px); line-height: .97; letter-spacing: -.03em; margin: 0; text-wrap: balance; color: #fff; max-width: 620px">Une histoire ou un lieu <br>à valoriser ?</h2>
         <div>
-          <p data-reveal="" style="margin: 0 0 22px; font-size: clamp(20px,1.8vw,26px); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; max-width: 26ch; color: #fff; text-align: left; width: 408px; height: 105px">Créons ensemble votre expérience immersive sur mesure.</p>
+          <p data-reveal="" style="margin: 0 0 22px; font-size: clamp(20px,1.8vw,26px); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; max-width: 26ch; color: #fff; text-align: left">Créons ensemble votre expérience immersive sur mesure.</p>
           <a data-reveal="" href="mailto:contact@manoar.com" style="display: inline-block; font-family: var(--font-heading); font-weight: 800; font-size: clamp(19px,2.1vw,30px); letter-spacing: -.02em; color: #fff; background: #0a0a0a; padding: 18px 28px" style-hover="background: #fff; color: var(--color-accent)">contact@manoar.com</a>
         </div>
       </div>
@@ -623,14 +706,25 @@ class Component extends DCLogic {
     this.closePanel = () => { document.body.style.overflow = ''; this.setState({ openExp: null }); };
     this.railPrev = () => this._railBy(-1);
     this.railNext = () => this._railBy(1);
-    this.toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
-    this.closeMenu = () => this.setState({ menuOpen: false });
+    // Le menu mobile est rendu dans le <header> fixe : tant qu'il est ouvert on
+    // fige le defilement de la page, sinon le contenu glisse derriere le panneau.
+    this._lockScroll = (on) => { document.body.style.overflow = on ? 'hidden' : ''; };
+    this.toggleMenu = () => this.setState(s => {
+      const open = !s.menuOpen;
+      this._lockScroll(open);
+      return { menuOpen: open };
+    });
+    this.closeMenu = () => { this._lockScroll(false); this.setState({ menuOpen: false }); };
   }
 
   componentDidMount() {
     this._mq = window.matchMedia('(min-width: 900px)');
     this._onMq = () => {
       const d = this._mq.matches;
+      // Changement de palier (ou rotation) : le menu se referme, on rend donc
+      // le defilement — mais seulement s'il etait fige par le menu, pas par un
+      // panneau « Creations » eventuellement ouvert.
+      if (this.state.menuOpen) this._lockScroll(false);
       this.setState({ isDesktop: d, menuOpen: false });
       this._applySnap(d);
     };
