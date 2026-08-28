@@ -13,14 +13,33 @@
 <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/archivo-latin.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/fonts/archivo.css">
 <style>
-  /* Jetons typographiques declares des le <head> : le design system (styles.css)
-     est injecte plus tard par le runtime, sans ce filet var(--font-body) serait
-     invalide pendant le boot et la page s'afficherait en serif systeme. */
+  /* Jetons de secours declares des le <head>.
+     _ds/.../styles.css reste la source de verite : il est charge plus tard par
+     le runtime et redefinit ces memes valeurs. Mais tant qu'il n'est pas la
+     (boot JS en cours, ou fichier injoignable), chaque var(--color-*) /
+     var(--font-*) des styles inline de la page est invalide — le texte tombe en
+     serif systeme et, plus visible encore, les trois barres du bouton menu
+     (background: var(--color-text)) deviennent transparentes.
+     Valeurs identiques a styles.css ; --color-divider est ecrit en rgba plutot
+     qu'en color-mix() pour rester valide sur les WebKit anterieurs a 16.2. */
   :root {
     --font-heading: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --font-heading-weight: 800;
+
+    --color-bg: #f3f2f2;
+    --color-surface: #eae9e9;
+    --color-text: #201e1d;
+    --color-divider: rgba(32, 30, 29, .4);
+    --color-accent: #ec3013;
+    --color-accent-600: #dd2b0f;
+    --color-accent-700: #ae1800;
+    --color-neutral-600: #7d7979;
+    --color-neutral-800: #444141;
   }
+  /* Meme raison : sans ce reset (declare dans styles.css) toutes les boites a
+     largeur fixe + padding sont fausses le temps du boot. */
+  *, *::before, *::after { box-sizing: border-box; }
   html, body { font-family: var(--font-body); }
 </style>
 <link rel="canonical" href="https://manoar.com/">
@@ -238,16 +257,16 @@
         </nav>
       </sc-if>
       <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-        <button type="button" aria-label="Menu" onClick="{{ toggleMenu }}" style="display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 48px; padding: 0 12px; background: transparent; border: 2px solid var(--color-divider); cursor: pointer">
-          <span style="display: block; height: 2px; background: var(--color-text)"></span>
-          <span style="display: block; height: 2px; background: var(--color-text)"></span>
-          <span style="display: block; height: 2px; background: var(--color-text)"></span>
+        <button type="button" aria-label="Menu" onClick="{{ toggleMenu }}" style="appearance: none; -webkit-appearance: none; display: inline-flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 5px; width: 48px; height: 48px; padding: 0 12px; background: transparent; border: 2px solid var(--color-divider); cursor: pointer">
+          <span style="display: block; width: 100%; height: 2px; background: var(--color-text)"></span>
+          <span style="display: block; width: 100%; height: 2px; background: var(--color-text)"></span>
+          <span style="display: block; width: 100%; height: 2px; background: var(--color-text)"></span>
         </button>
       </sc-if>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <nav class="moar-mobilenav" style="border-top: 2px solid var(--color-divider); background: var(--color-bg); display: flex; flex-direction: column">
-        <a href="#entreprise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">L'entreprise</a>
+        <a href="#entreprise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Entreprise</a>
         <a href="#expertise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Expertise</a>
         <a href="#experiences" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Expériences immersives</a>
         <a href="#reseaux" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Fil d'actus</a>
@@ -281,16 +300,16 @@
         <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: rgb(200, 0, 70); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">INCLUDE</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">HISTORY</span></span>
         <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">BUILD</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">GAMES</span></span>
       </h1>
-      
+
       <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
-        
-        
+
+
       </div>
     </div>
-    
+
   </section>
 
-  
+
 
   <section class="moar-chapter" id="entreprise" data-screen-label="Entreprise" style="position: relative; min-height: 100svh; background: var(--color-bg); color: var(--color-text); display: flex; flex-direction: column; justify-content: center; padding: clamp(96px,11vw,150px) clamp(20px,5vw,72px) clamp(56px,7vw,110px); border-top: 2px solid var(--color-divider)">
     <div class="moar-seam" data-seam=""></div>
@@ -305,12 +324,12 @@
           <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,4.6vw,72px); line-height: .98; letter-spacing: -.03em; margin: 0 0 24px; text-wrap: balance; color: #193296; max-width: 685px">Créateur d'expériences immersives</h2>
           <div data-reveal="" style="font-size: clamp(15px,1.15vw,17px); line-height: 1.7; max-width: 60ch; color: var(--color-neutral-800); text-wrap: pretty; hyphens: auto; display: flex; flex-direction: column; gap: 1em"><p style="margin: 0; text-align: justify">Depuis 2021, <b>Man’O’AR</b> conjugue robotique et informatique spatiale pour accompagner la médiation du patrimoine maritime par l’expérience immersive.</p><p style="margin: 0; text-align: justify"><b>Man’O’AR</b> est par ailleurs le nom donné à notre projet phare : le développement de navires immersifs miniatures, motorisés et connectés, pilotables en immersion depuis des casques de réalité mixte combinant réalité augmentée et réalité virtuelle.</p></div>
           <p data-reveal="" style="margin: 22px 0 0; font-size: 13px; line-height: 1.6; max-width: 58ch; color: var(--color-neutral-600); font-style: italic; text-align: justify">* Le nom <b>Man’O’AR</b> fait référence aux « <b>Man’O’War</b> », vaisseaux amiraux des flottes militaires des XVIIe et XVIIIe siècles. <br>Le « <b>A.R</b> » souligne l’usage de la réalité augmentée (<b>A</b>ugmented <b>R</b>eality).</p>
-          
+
           <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px">
-            
-            
-            
-            
+
+
+
+
           </div>
         </div>
         <figure style="margin: 0">
@@ -375,7 +394,7 @@
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: clamp(24px,4vw,56px); margin-bottom: clamp(32px,4vw,52px)">
         <div style="min-width: 0">
           <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,5.4vw,86px); line-height: .94; letter-spacing: -.04em; margin: 0 0 20px; color: #fff; max-width: 16ch">Des expériences consacrées au patrimoine maritime.</h2>
-          
+
         </div>
         <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
           <div data-reveal="" style="display: flex; gap: 2px; flex: none">
@@ -702,29 +721,35 @@ class Component extends DCLogic {
     this._markers = [];
     this.railRef = React.createRef();
     this.state = { isDesktop: true, menuOpen: false, activeSite: 0, activeChapter: 'accueil', openExp: null };
-    this.openExp = (id) => { document.body.style.overflow = 'hidden'; this.setState({ openExp: id }); };
-    this.closePanel = () => { document.body.style.overflow = ''; this.setState({ openExp: null }); };
+    this.openExp = (id) => this.setState({ openExp: id });
+    this.closePanel = () => this.setState({ openExp: null });
     this.railPrev = () => this._railBy(-1);
     this.railNext = () => this._railBy(1);
-    // Le menu mobile est rendu dans le <header> fixe : tant qu'il est ouvert on
-    // fige le defilement de la page, sinon le contenu glisse derriere le panneau.
-    this._lockScroll = (on) => { document.body.style.overflow = on ? 'hidden' : ''; };
-    this.toggleMenu = () => this.setState(s => {
-      const open = !s.menuOpen;
-      this._lockScroll(open);
-      return { menuOpen: open };
-    });
-    this.closeMenu = () => { this._lockScroll(false); this.setState({ menuOpen: false }); };
+    this.toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+    this.closeMenu = () => this.setState({ menuOpen: false });
+  }
+
+  // Le defilement de la page est fige tant qu'un calque plein ecran est ouvert :
+  // le panneau « Creations », ou le menu mobile — ce dernier est rendu dans le
+  // <header> fixe, sans quoi la page glisse derriere lui pendant sa lecture.
+  // Le verrou est *derive* de l'etat a chaque rendu plutot que bascule a la main
+  // dans chaque handler : aucun chemin ne peut le laisser coince. Le palier est
+  // relu sur le media query lui-meme, pour rester juste meme si un evenement de
+  // changement de palier (rotation, redimensionnement) venait a manquer.
+  _syncScrollLock() {
+    const isDesktop = this._mq ? this._mq.matches : this.state.isDesktop;
+    const locked = !!this.state.openExp || (this.state.menuOpen && !isDesktop);
+    document.body.style.overflow = locked ? 'hidden' : '';
+  }
+
+  componentDidUpdate() {
+    this._syncScrollLock();
   }
 
   componentDidMount() {
     this._mq = window.matchMedia('(min-width: 900px)');
     this._onMq = () => {
       const d = this._mq.matches;
-      // Changement de palier (ou rotation) : le menu se referme, on rend donc
-      // le defilement — mais seulement s'il etait fige par le menu, pas par un
-      // panneau « Creations » eventuellement ouvert.
-      if (this.state.menuOpen) this._lockScroll(false);
       this.setState({ isDesktop: d, menuOpen: false });
       this._applySnap(d);
     };
