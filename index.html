@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Man'O'AR — Créateur d'expériences immersives</title>
-<meta name="description" content="Man'O'AR conçoit des dispositifs de réalité augmentée et mixte pour la médiation du patrimoine maritime : navires immersifs, Naviscope, animations en musée et en événement.">
+<meta name="description" content="Réalité augmentée, virtuelle et mixte (XR) au service du patrimoine maritime : navires immersifs motorisés, Naviscope, médiation en musée et modélisme naval.">
 <link rel="icon" type="image/png" sizes="128x128" href="./assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
 <!-- Police du site : Archivo, auto-hebergee (voir assets/fonts/archivo.css).
@@ -42,35 +42,106 @@
   *, *::before, *::after { box-sizing: border-box; }
   html, body { font-family: var(--font-body); }
 </style>
-<link rel="canonical" href="https://manoar.com/">
+<link rel="canonical" href="https://www.manoar.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Man'O'AR — Expériences immersives et médiation patrimoniale">
-<meta property="og:description" content="Réalité augmentée, réalité mixte et robotique au service de la médiation du patrimoine maritime.">
-<meta property="og:url" content="https://manoar.com/">
-<meta property="og:image" content="https://manoar.com/assets/brand/og-cover.jpg">
+<meta property="og:description" content="Réalité augmentée, virtuelle, mixte et étendue (XR), robotique et modélisme naval au service de la médiation du patrimoine maritime en musée.">
+<meta property="og:site_name" content="Man'O'AR">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.manoar.com/">
+<meta property="og:image" content="https://www.manoar.com/assets/brand/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Man'O'AR",
-  "legalName": "Man'O'AR SAS",
-  "url": "https://manoar.com/",
-  "logo": "https://manoar.com/assets/brand/logo-manoar.png",
-  "image": "https://manoar.com/assets/brand/og-cover.jpg",
-  "email": "contact@manoar.com",
-  "foundingDate": "2021",
-  "description": "Man'O'AR conçoit des dispositifs de réalité augmentée et mixte pour la médiation du patrimoine maritime.",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "61 rue de Lyon",
-    "postalCode": "75012",
-    "addressLocality": "Paris",
-    "addressCountry": "FR"
-  },
-  "sameAs": [
-    "https://www.instagram.com/man_o_ar",
-    "https://www.facebook.com/sas.ManOAR"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.manoar.com/#organisation",
+      "name": "Man'O'AR",
+      "legalName": "Man'O'AR SAS",
+      "url": "https://www.manoar.com/",
+      "logo": "https://www.manoar.com/assets/brand/logo-manoar.png",
+      "image": "https://www.manoar.com/assets/brand/og-cover.jpg",
+      "email": "contact@manoar.com",
+      "foundingDate": "2021",
+      "slogan": "Créateur d'expériences immersives",
+      "description": "Man'O'AR conçoit des dispositifs de réalité augmentée, virtuelle et mixte (XR) pour la médiation du patrimoine maritime : navires immersifs motorisés et connectés, Naviscope, animations en musée et en événement.",
+      "knowsAbout": [
+        "Réalité augmentée (AR)",
+        "Réalité virtuelle (VR)",
+        "Réalité mixte (MR)",
+        "Réalité étendue (XR)",
+        "Extended reality",
+        "Mixed reality",
+        "Informatique spatiale",
+        "Modélisme naval",
+        "Maquettes de navires",
+        "Patrimoine maritime",
+        "Médiation culturelle en musée",
+        "Muséographie numérique",
+        "Robotique",
+        "Objets connectés",
+        "Innovation technologique"
+      ],
+      "areaServed": { "@type": "Country", "name": "France" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "61 rue de Lyon",
+        "postalCode": "75012",
+        "addressLocality": "Paris",
+        "addressCountry": "FR"
+      },
+      "sameAs": [
+        "https://www.instagram.com/man_o_ar",
+        "https://www.facebook.com/sas.ManOAR"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Conception, développement & exploitation",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Informatique spatiale",
+              "serviceType": "Développement d'expériences en réalité augmentée, virtuelle et mixte (XR)",
+              "description": "Création d'expériences immersives et interactives en 3D temps réel, principalement à l'aide du logiciel Unity.",
+              "provider": { "@id": "https://www.manoar.com/#organisation" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Objets connectés",
+              "serviceType": "Robotique et systèmes embarqués",
+              "description": "Conception de systèmes électroniques permettant d'interagir avec un ou plusieurs objets physiques depuis un environnement numérique.",
+              "provider": { "@id": "https://www.manoar.com/#organisation" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Animations interactives",
+              "serviceType": "Médiation culturelle en musée et en événement",
+              "description": "Déploiement et exploitation de dispositifs de médiation interactifs auprès du grand public.",
+              "provider": { "@id": "https://www.manoar.com/#organisation" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.manoar.com/#site",
+      "url": "https://www.manoar.com/",
+      "name": "Man'O'AR",
+      "inLanguage": "fr-FR",
+      "description": "Réalité augmentée, virtuelle et mixte (XR) au service du patrimoine maritime : navires immersifs motorisés, Naviscope, médiation en musée et modélisme naval.",
+      "publisher": { "@id": "https://www.manoar.com/#organisation" }
+    }
   ]
 }
 </script>
@@ -321,15 +392,15 @@
     <div class="moar-hero-img" style="position: relative; min-height: 320px; margin-right: clamp(-140px,-8vw,-24px); z-index: 0">
       <img src="./assets/img/hero-capitaine-casque-xr.png" fetchpriority="high" decoding="async" alt="Capitaine coiffé d'un bicorne portant des jumelles de réalité augmentée" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; animation: moar-drift 9s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 34%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%), linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 34%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%), linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); mask-composite: intersect">
     </div><div class="moar-hero-copy" style="padding: clamp(40px,6vw,88px) clamp(20px,5vw,72px); display: flex; flex-direction: column; justify-content: center; gap: 28px; container-type: inline-size; min-width: 0; position: relative; z-index: 1; width: 100%; max-width: 787px">
-      <div data-reveal="" style="display: flex; align-self: stretch; max-width: 100%; margin-bottom: clamp(24px,4vw,64px)">
-        <img class="moar-hero-logo" src="./assets/brand/logo-manoar-blanc.png" alt="Man'O'AR" style="width: 542px; max-width: 100%; height: auto; display: block">
-      </div>
-      <h1 style="margin: 0; font-family: var(--font-heading); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; align-self: stretch">
+      <h1 data-reveal="" style="display: flex; align-self: stretch; max-width: 100%; margin: 0 0 clamp(24px,4vw,64px)">
+        <img class="moar-hero-logo" src="./assets/brand/logo-manoar-blanc.png" alt="Man'O'AR — réalité augmentée, virtuelle et mixte (XR) pour la médiation du patrimoine maritime" style="width: 542px; max-width: 100%; height: auto; display: block">
+      </h1>
+      <div style="margin: 0; font-size: 42px; font-family: var(--font-heading); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; align-self: stretch">
         <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">USING</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">ROBOTS</span></span>
         <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">IMPORT</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">AR / VR</span></span>
         <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: rgb(200, 0, 70); color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">INCLUDE</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">HISTORY</span></span>
         <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">BUILD</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">GAMES</span></span>
-      </h1>
+      </div>
 
       <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
 
@@ -648,7 +719,7 @@ const SITES = [
     name: "Man'O'AR — Siège social",
     kind: "Siège social",
     address: "61 rue de Lyon, 75012 Paris",
-    url: "https://manoar.com",
+    url: "https://www.manoar.com",
     lat: 48.8503, lng: 2.3736, zoom: 16
   },
   {
