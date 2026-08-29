@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Man'O'AR — Expériences immersives et médiation patrimoniale</title>
+<title>Man'O'AR — Créateur d'expériences immersives</title>
 <meta name="description" content="Man'O'AR conçoit des dispositifs de réalité augmentée et mixte pour la médiation du patrimoine maritime : navires immersifs, Naviscope, animations en musée et en événement.">
 <link rel="icon" type="image/png" sizes="128x128" href="./assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
@@ -116,8 +116,6 @@
   .moar-armed [data-rule].in { transform: none; }
   .moar-armed [data-anim="wipe"] { clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.76,0,.24,1); }
   .moar-armed [data-anim="wipe"].in { clip-path: inset(0 0 0 0); }
-  .moar-armed [data-anim="mask"] { clip-path: inset(105% 0 0 0); transform: translateY(24px); transition: clip-path 1.05s cubic-bezier(.76,0,.24,1), transform 1.05s cubic-bezier(.76,0,.24,1); }
-  .moar-armed [data-anim="mask"].in { clip-path: inset(0 0 0 0); transform: none; }
   .moar-armed [data-anim="frame"] { clip-path: inset(0 0 100% 0); transition: clip-path 1.15s cubic-bezier(.76,0,.24,1); }
   .moar-armed [data-anim="frame"].in { clip-path: inset(0 0 0 0); }
   .moar-armed [data-anim="frame"] > img { transform: scale(1.12); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
@@ -151,6 +149,37 @@
   @keyframes moar-veil-in { from { opacity: 0 } to { opacity: 1 } }
   @keyframes moar-drift { from { transform: translate3d(0,0,0) } to { transform: translate3d(0,-14px,0) } }
   @keyframes moar-marquee { from { transform: translate3d(0,0,0) } to { transform: translate3d(-50%,0,0) } }
+  /* ══════════════════════════════════════════════════════════════════════
+     BOUTON MENU — les trois barres se croisent quand le panneau est ouvert
+     Les barres font 2px et sont espacees de 5px : leurs centres sont donc a
+     7px l'un de l'autre. Ramener la premiere et la troisieme sur la barre du
+     milieu demande exactement ±7px avant rotation.
+     ══════════════════════════════════════════════════════════════════════ */
+  .moar-burger > span { transition: transform .3s cubic-bezier(.76,0,.24,1), opacity .2s ease; }
+  .moar-burger.is-open > span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .moar-burger.is-open > span:nth-child(2) { opacity: 0; transform: scaleX(.3); }
+  .moar-burger.is-open > span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     CENTRAGE OPTIQUE DES PASTILLES EN CAPITALES
+     Archivo reserve 0.22em de jambage sous la ligne de base — espace que les
+     capitales n'occupent jamais. Un padding vertical symetrique laisse donc
+     toujours plus de vide sous les lettres que dessus, et le texte parait
+     remonte dans son rectangle.
+
+     En posant asc = 0.88em, desc = 0.22em, hauteur de capitale = 0.70em et un
+     interlignage L quelconque, l'ecart au centre optique vaut :
+        (padHaut + (L-1.10)/2 + 0.18)  -  ((L+1.10)/2 + padBas - 0.88)
+     Les termes en L s'annulent : l'equilibre est atteint des que
+        padHaut - padBas = 0.04em
+     — independamment de la taille de police ET de l'interlignage.
+
+     D'ou l'ecriture calc(base + 0.02em) / calc(base - 0.02em) sur chaque
+     pastille : le texte descend de 0.02em, la hauteur du rectangle ne bouge
+     pas d'un pixel. Visible sur le titre d'accueil (50px, ~2.5px de decalage),
+     sub-pixel sur les petites etiquettes mais applique partout par coherence.
+     ══════════════════════════════════════════════════════════════════════ */
+
   /* ══════════════════════════════════════════════════════════════════════
      SURVOL — reserve aux pointeurs fins
      Sur ecran tactile, un simple tap « colle » l'etat :hover sur la carte
@@ -233,6 +262,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; scroll-snap-type: none !important; }
+    .moar-burger > span { transition: none; }
     .moar-armed [data-reveal], .moar-armed [data-rule], .moar-armed [data-anim], .moar-armed [data-anim] > img, .moar-seam { opacity: 1 !important; clip-path: none !important; transform: none !important; transition: none !important; }
   }
 </style>
@@ -253,11 +283,11 @@
           <a href="#experiences" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #193296; padding: 6px 0; border-bottom: 2px solid transparent" style-hover="border-bottom-color: var(--color-accent)">CRÉATIONS</a>
           <a href="#reseaux" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #193296; padding: 6px 0; border-bottom: 2px solid transparent" style-hover="border-bottom-color: var(--color-accent)">Fil d'actus</a>
           <a href="#carte" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #193296; padding: 6px 0; border-bottom: 2px solid transparent" style-hover="border-bottom-color: var(--color-accent)">Où nous trouver</a>
-          <a href="#contact" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; background: var(--color-accent); color: #fff; padding: 11px 18px" style-hover="background: var(--color-accent-600)">Contact</a>
+          <a href="#contact" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; background: var(--color-accent); color: #fff; padding: calc(11px + 0.02em) 18px calc(11px - 0.02em)" style-hover="background: var(--color-accent-600)">Contact</a>
         </nav>
       </sc-if>
       <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-        <button type="button" aria-label="Menu" onClick="{{ toggleMenu }}" style="appearance: none; -webkit-appearance: none; display: inline-flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 5px; width: 48px; height: 48px; padding: 0 12px; background: transparent; border: 2px solid var(--color-divider); cursor: pointer">
+        <button type="button" class="{{ burgerClass }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}" aria-controls="moar-menu" onClick="{{ toggleMenu }}" style="appearance: none; -webkit-appearance: none; display: inline-flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 5px; width: 48px; height: 48px; padding: 0 12px; background: transparent; border: 2px solid var(--color-divider); cursor: pointer">
           <span style="display: block; width: 100%; height: 2px; background: var(--color-text)"></span>
           <span style="display: block; width: 100%; height: 2px; background: var(--color-text)"></span>
           <span style="display: block; width: 100%; height: 2px; background: var(--color-text)"></span>
@@ -265,13 +295,13 @@
       </sc-if>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <nav class="moar-mobilenav" style="border-top: 2px solid var(--color-divider); background: var(--color-bg); display: flex; flex-direction: column">
+      <nav id="moar-menu" class="moar-mobilenav" style="border-top: 2px solid var(--color-divider); background: var(--color-bg); display: flex; flex-direction: column">
         <a href="#entreprise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Entreprise</a>
         <a href="#expertise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Expertise</a>
-        <a href="#experiences" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Expériences immersives</a>
+        <a href="#experiences" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Créations</a>
         <a href="#reseaux" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Fil d'actus</a>
         <a href="#carte" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Où nous trouver</a>
-        <a href="#contact" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--color-accent); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px)">Contact</a>
+        <a href="#contact" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--color-accent); padding: calc(clamp(15px,4vw,18px) + 0.02em) clamp(20px,5vw,40px) calc(clamp(15px,4vw,18px) - 0.02em)">Contact</a>
       </nav>
     </sc-if>
   </header>
@@ -280,7 +310,7 @@
     <nav aria-label="Chapitres" style="position: fixed; right: clamp(14px,2vw,28px); top: 50%; transform: translateY(-50%); z-index: 55; display: flex; flex-direction: column; align-items: flex-end; gap: 18px">
       <sc-for list="{{ chapters }}" as="ch" hint-placeholder-count="7">
         <a class="moar-dot" href="{{ ch.href }}" aria-current="{{ ch.active }}" title="{{ ch.label }}" style="display: flex; align-items: center; gap: 12px; justify-content: flex-end; padding: 4px 0">
-          <span class="moar-dot-label" style="font-family: var(--font-heading); font-weight: 800; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #fff; background: rgba(10,10,10,.75); padding: 5px 9px; white-space: nowrap">{{ ch.label }}</span>
+          <span class="moar-dot-label" style="font-family: var(--font-heading); font-weight: 800; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #fff; background: rgba(10,10,10,.75); padding: calc(5px + 0.02em) 9px calc(5px - 0.02em); white-space: nowrap">{{ ch.label }}</span>
           <span class="moar-dot-mark"></span>
         </a>
       </sc-for>
@@ -295,10 +325,10 @@
         <img class="moar-hero-logo" src="./assets/brand/logo-manoar-blanc.png" alt="Man'O'AR" style="width: 542px; max-width: 100%; height: auto; display: block">
       </div>
       <h1 style="margin: 0; font-family: var(--font-heading); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; align-self: stretch">
-        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">USING</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">ROBOTS</span></span>
-        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">IMPORT</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">AR / VR</span></span>
-        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: rgb(200, 0, 70); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">INCLUDE</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">HISTORY</span></span>
-        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">BUILD</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: 0px 12px 4px; display: inline-block">GAMES</span></span>
+        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">USING</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">ROBOTS</span></span>
+        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">IMPORT</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">AR / VR</span></span>
+        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: rgb(200, 0, 70); color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">INCLUDE</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">HISTORY</span></span>
+        <span class="moar-h1line" style="display: block; font-size: min(50px, 8.8cqi); white-space: nowrap"><span class="moar-kw" style="background-color: var(--color-accent); color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">BUILD</span>&nbsp;<span class="moar-nx" style="background-color: transparent; color: rgb(255, 255, 255); padding: calc(2px + 0.02em) 12px calc(2px - 0.02em); display: inline-block">GAMES</span></span>
       </h1>
 
       <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
@@ -321,7 +351,7 @@
       <hr data-rule="" style="height: 2px; border: 0; background: var(--color-divider); margin: 0 0 clamp(32px,5vw,64px)">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(32px,5vw,80px); align-items: center">
         <div>
-          <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,4.6vw,72px); line-height: .98; letter-spacing: -.03em; margin: 0 0 24px; text-wrap: balance; color: #193296; max-width: 685px">Créateur d'expériences immersives</h2>
+          <h2 style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,4.6vw,72px); line-height: .98; letter-spacing: -.03em; margin: 0 0 24px; text-wrap: balance; color: #193296; max-width: 685px">Créateur d'expériences immersives</h2>
           <div data-reveal="" style="font-size: clamp(15px,1.15vw,17px); line-height: 1.7; max-width: 60ch; color: var(--color-neutral-800); text-wrap: pretty; hyphens: auto; display: flex; flex-direction: column; gap: 1em"><p style="margin: 0; text-align: justify">Depuis 2021, <b>Man’O’AR</b> conjugue robotique et informatique spatiale pour accompagner la médiation du patrimoine maritime par l’expérience immersive.</p><p style="margin: 0; text-align: justify"><b>Man’O’AR</b> est par ailleurs le nom donné à notre projet phare : le développement de navires immersifs miniatures, motorisés et connectés, pilotables en immersion depuis des casques de réalité mixte combinant réalité augmentée et réalité virtuelle.</p></div>
           <p data-reveal="" style="margin: 22px 0 0; font-size: 13px; line-height: 1.6; max-width: 58ch; color: var(--color-neutral-600); font-style: italic; text-align: justify">* Le nom <b>Man’O’AR</b> fait référence aux « <b>Man’O’War</b> », vaisseaux amiraux des flottes militaires des XVIIe et XVIIIe siècles. <br>Le « <b>A.R</b> » souligne l’usage de la réalité augmentée (<b>A</b>ugmented <b>R</b>eality).</p>
 
@@ -347,7 +377,7 @@
         <span style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #C80046">EXPERTISE</span>
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: var(--color-divider); margin: 0 0 clamp(28px,4vw,40px)">
-      <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,4.2vw,64px); line-height: .98; letter-spacing: -.03em; margin: 0 0 clamp(28px,4vw,52px); max-width: 22ch; text-wrap: balance; color: #193296">Conception, développement &amp; exploitation</h2>
+      <h2 style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,4.2vw,64px); line-height: .98; letter-spacing: -.03em; margin: 0 0 clamp(28px,4vw,52px); max-width: 22ch; text-wrap: balance; color: #193296">Conception, développement &amp; exploitation</h2>
     </div>
     <div style="max-width: 1440px; margin: 0 auto; width: 100%; border-top: 2px solid var(--color-divider); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))">
       <article data-reveal="" style="border-right: 2px solid var(--color-divider); border-bottom: 2px solid var(--color-divider)">
@@ -393,7 +423,7 @@
       <hr data-rule="" style="height: 2px; border: 0; background: #2b2b2b; margin: 0 0 clamp(24px,3vw,36px)">
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: clamp(24px,4vw,56px); margin-bottom: clamp(32px,4vw,52px)">
         <div style="min-width: 0">
-          <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,5.4vw,86px); line-height: .94; letter-spacing: -.04em; margin: 0 0 20px; color: #fff; max-width: 16ch">Des expériences consacrées au patrimoine maritime.</h2>
+          <h2 style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(38px,5.4vw,86px); line-height: .94; letter-spacing: -.04em; margin: 0 0 20px; color: #fff; max-width: 16ch">Des expériences consacrées au patrimoine maritime.</h2>
 
         </div>
         <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
@@ -409,7 +439,7 @@
         <button type="button" class="moar-card" onClick="{{ exp.open }}" style="appearance: none; flex: none; width: clamp(250px, 27vw, 330px); scroll-snap-align: start; background: #121212; border: 2px solid #2b2b2b; padding: 0; cursor: pointer; text-align: left; font-family: var(--font-body); color: #fff; display: flex; flex-direction: column">
           <div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #1b1b1b; border-bottom: 2px solid #2b2b2b">
             <img class="moar-card-img grayscale" src="{{ exp.image }}" alt="{{ exp.alt }}" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ exp.imgPos }}">
-            <span style="position: absolute; top: 0; left: 0; background: var(--color-accent); color: #fff; font-family: var(--font-heading); font-weight: 800; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; padding: 7px 11px">{{ exp.kicker }}</span>
+            <span style="position: absolute; top: 0; left: 0; background: var(--color-accent); color: #fff; font-family: var(--font-heading); font-weight: 800; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; padding: calc(7px + 0.02em) 11px calc(7px - 0.02em)">{{ exp.kicker }}</span>
           </div>
           <div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1">
             <h3 class="moar-card-title" style="margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: clamp(20px,1.7vw,26px); line-height: 1.05; letter-spacing: -.03em; color: #fff; transition: color .3s">{{ exp.title }}</h3>
@@ -462,7 +492,7 @@
               </div>
             </div>
           </sc-if>
-          <a href="mailto:contact@manoar.com" onClick="{{ closePanel }}" style="display: inline-block; margin-top: clamp(36px,4.5vw,60px); font-family: var(--font-heading); font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; background: var(--color-accent); color: #fff; padding: 16px 24px" style-hover="background: #fff; color: #0a0a0a">Discuter de cette expérience</a>
+          <a href="mailto:contact@manoar.com" onClick="{{ closePanel }}" style="display: inline-block; margin-top: clamp(36px,4.5vw,60px); font-family: var(--font-heading); font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; background: var(--color-accent); color: #fff; padding: calc(16px + 0.02em) 24px calc(16px - 0.02em)" style-hover="background: #fff; color: #0a0a0a">Discuter de cette expérience</a>
         </div>
       </aside>
     </div>
@@ -477,7 +507,7 @@
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: var(--color-divider); margin: 0 0 clamp(24px,3vw,36px)">
       <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: clamp(24px,3.5vw,40px)">
-        <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,4.2vw,64px); line-height: .98; letter-spacing: -.03em; margin: 0; color: #193296; max-width: 490px">Retrouvez-nous <br>sur les réseaux</h2>
+        <h2 style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,4.2vw,64px); line-height: .98; letter-spacing: -.03em; margin: 0; color: #193296; max-width: 490px">Retrouvez-nous <br>sur les réseaux</h2>
         <div data-reveal="" style="display: flex; gap: 20px; align-items: center">
           <a href="https://www.instagram.com/man_o_ar" target="_blank" rel="noopener" style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--color-accent); color: var(--color-text); padding-bottom: 4px" style-hover="color: var(--color-accent-700)">Instagram</a>
           <a href="https://www.facebook.com/sas.ManOAR" target="_blank" rel="noopener" style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--color-accent); color: var(--color-text); padding-bottom: 4px" style-hover="color: var(--color-accent-700)">Facebook</a>
@@ -532,7 +562,7 @@
         <span style="font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #C80046">OÙ NOUS TROUVER</span>
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: #2b2b2b; margin: 0 0 clamp(24px,3vw,36px)">
-      <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: min(96px, 13cqw, 9vw); line-height: .92; letter-spacing: -.045em; margin: 0 0 24px; color: #fff; max-width: 652px">Nos points <br>d'ancrage</h2>
+      <h2 style="font-family: var(--font-heading); font-weight: 800; font-size: min(96px, 13cqw, 9vw); line-height: .92; letter-spacing: -.045em; margin: 0 0 24px; color: #fff; max-width: 652px">Nos points <br>d'ancrage</h2>
       <p data-reveal="" style="margin: 0 0 clamp(24px,3vw,36px); font-size: 15px; line-height: 1.7; color: #c9c9c9; max-width: 48ch; text-align: justify">Atelier, sites d’animation et lieux partenaires. Sélectionnez une ligne du tableau pour localiser le site sur la carte.</p>
       <div class="moar-sitetable" style="border: 2px solid #2b2b2b; overflow: hidden">
         <div class="moar-sitehead" style="display: grid; grid-template-columns: 1.4fr 1fr minmax(0, 110px) minmax(0, 150px); gap: 0; background: #161616; border-bottom: 2px solid #2b2b2b; font-family: var(--font-heading); font-weight: 800; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8f8f8f">
@@ -569,7 +599,7 @@
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: rgba(255,255,255,.5); margin: 0 0 clamp(32px,5vw,56px)">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(32px,5vw,72px); align-items: end">
-        <h2 data-anim="mask" data-reveal="" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,5.2vw,80px); line-height: .97; letter-spacing: -.03em; margin: 0; text-wrap: balance; color: #fff; max-width: 620px">Une histoire ou un lieu <br>à valoriser ?</h2>
+        <h2 style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(34px,5.2vw,80px); line-height: .97; letter-spacing: -.03em; margin: 0; text-wrap: balance; color: #fff; max-width: 620px">Une histoire ou un lieu <br>à valoriser ?</h2>
         <div>
           <p data-reveal="" style="margin: 0 0 22px; font-size: clamp(20px,1.8vw,26px); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; max-width: 26ch; color: #fff; text-align: left">Créons ensemble votre expérience immersive sur mesure.</p>
           <a data-reveal="" href="mailto:contact@manoar.com" style="display: inline-block; font-family: var(--font-heading); font-weight: 800; font-size: clamp(19px,2.1vw,30px); letter-spacing: -.02em; color: #fff; background: #0a0a0a; padding: 18px 28px" style-hover="background: #fff; color: var(--color-accent)">contact@manoar.com</a>
@@ -841,6 +871,45 @@ class Component extends DCLogic {
     window.addEventListener('keydown', this._onKey);
 
     this._bootMap();
+
+    // Ancre d'arrivee. La page etant rendue cote client, la section ciblee
+    // n'existe pas encore quand le navigateur traite le fragment de l'URL :
+    // il n'a rien vers quoi defiler, et ne reessaie jamais. Un lien partage
+    // du type /#contact atterrissait donc en haut de page. On refait le saut
+    // nous-memes une fois le rendu monte.
+    // Trois passes : content-visibility ne donne d'abord que des hauteurs
+    // estimees pour les sections non peintes, la position exacte n'est connue
+    // qu'une fois la traversee faite. Defilement instantane et non lisse :
+    // a l'arrivee sur la page on veut etre a destination, pas regarder
+    // deux secondes de defilement automatique.
+    this._jumpToHash = () => {
+      const id = decodeURIComponent((location.hash || '').slice(1));
+      if (!id) return;
+      const cible = document.getElementById(id);
+      if (!cible) return;
+      // La position exacte de la cible n'est pas connue au montage : le rendu
+      // est progressif et content-visibility ne fournit d'abord que des hauteurs
+      // estimees pour les sections non peintes. Plutot que de parier sur un
+      // delai, on recale a chaque frame jusqu'a ce que la cible ne bouge plus
+      // (trois frames stables), avec une seconde et demie de garde-fou.
+      // behavior: 'instant' surcharge le scroll-behavior: smooth de la feuille
+      // pour ces seuls appels — aucun style global n'est modifie ni a restaurer.
+      let derniere = -1, stable = 0;
+      const debut = performance.now();
+      const caler = () => {
+        const y = Math.round(cible.getBoundingClientRect().top + window.scrollY);
+        if (y === derniere) stable++; else { stable = 0; derniere = y; }
+        if (Math.round(window.scrollY) !== y) {
+          window.scrollTo({ top: y, behavior: 'instant' });
+          stable = 0;
+        }
+        if (stable < 3 && performance.now() - debut < 1500) {
+          this._hashRaf = requestAnimationFrame(caler);
+        }
+      };
+      caler();
+    };
+    this._jumpToHash();
   }
 
   _railBy(dir) {
@@ -890,6 +959,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    cancelAnimationFrame(this._hashRaf);
     if (this._io) this._io.disconnect();
     if (this._mo) this._mo.disconnect();
     if (this._chapterIo) this._chapterIo.disconnect();
@@ -915,6 +985,12 @@ class Component extends DCLogic {
       isDesktop: this.state.isDesktop,
       isMobile: !this.state.isDesktop,
       menuOpen: this.state.menuOpen,
+      // Le bouton porte lui-meme son etat : la classe pilote le morph des
+      // barres en croix, aria-expanded / aria-label l'annoncent aux lecteurs
+      // d'ecran (le libelle « Menu » seul ne disait pas ce que fait le clic).
+      burgerClass: 'moar-burger' + (this.state.menuOpen ? ' is-open' : ''),
+      menuExpanded: this.state.menuOpen ? 'true' : 'false',
+      menuLabel: this.state.menuOpen ? 'Fermer le menu' : 'Ouvrir le menu',
       toggleMenu: this.toggleMenu,
       closeMenu: this.closeMenu,
       mapRef: this.mapRef,
