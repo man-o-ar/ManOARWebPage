@@ -1,0 +1,15 @@
+# Man'O'AR
+
+> Man'O'AR conçoit des expériences immersives mêlant réalité augmentée, virtuelle et mixte, robotique et modélisme naval pour la médiation du patrimoine maritime.
+
+Man'O'AR est une société française qui développe des dispositifs interactifs pour les musées, les lieux patrimoniaux et les événements : navires immersifs miniatures, Naviscope, expériences XR, objets connectés et médiation culturelle.
+
+## Contenu principal
+
+- [Man'O'AR](https://www.manoar.com/): Présentation de l'entreprise, de ses expertises et de ses créations.
+- [Mentions légales](https://www.manoar.com/mentions-legales.html): Identité de l'éditeur, capital social, immatriculation, publication et hébergement.
+- [Confidentialité et données personnelles](https://www.manoar.com/confidentialite.html): Traitements de données, carte interactive, e-mails, droits et contacts.
+
+## Contact
+
+- [Contact par e-mail](mailto:contact@manoar.com): Demandes professionnelles et questions relatives aux données personnelles.
