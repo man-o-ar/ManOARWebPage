@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Man'O'AR — Créateur d'expériences immersives</title>
-<meta name="description" content="Réalité augmentée, virtuelle et mixte (XR) au service du patrimoine maritime : navires immersifs motorisés, Naviscope, médiation en musée et modélisme naval.">
-<link rel="icon" type="image/png" sizes="128x128" href="./assets/brand/favicon.png">
-<link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png">
+<meta name="description" content="Réalité augmentée, virtuelle et mixte (XR) au service du patrimoine maritime : Man'O'AR: Bounty (expérience immersive sur la Bounty), navires immersifs motorisés, Naviscope, médiation en musée et modélisme naval.">
 <!-- Police du site : Archivo, auto-hebergee (voir assets/fonts/archivo.css).
      Chargee depuis le <head> pour qu'elle soit disponible des le premier rendu,
      sans attendre le boot JS ni un CDN tiers. -->
@@ -139,11 +137,22 @@
       "url": "https://www.manoar.com/",
       "name": "Man'O'AR",
       "inLanguage": "fr-FR",
-      "description": "Réalité augmentée, virtuelle et mixte (XR) au service du patrimoine maritime : navires immersifs motorisés, Naviscope, médiation en musée et modélisme naval.",
+      "description": "Réalité augmentée, virtuelle et mixte (XR) au service du patrimoine maritime : Man'O'AR: Bounty (expérience immersive sur la Bounty), navires immersifs motorisés, Naviscope, médiation en musée et modélisme naval.",
       "publisher": { "@id": "https://www.manoar.com/#organisation" }
     }
   ]
 }
+</script>
+<!-- React auto-heberge : support.js consulte window.__resources avant d'aller
+     chercher unpkg. Plus de CDN tiers (RGPD : l'IP du visiteur n'y est plus
+     transmise) et un chargement en parallele du premier octet de la page. -->
+<link rel="preload" as="script" href="./assets/vendor/react.production.min.js">
+<link rel="preload" as="script" href="./assets/vendor/react-dom.production.min.js">
+<script>
+window.__resources = {
+  "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./assets/vendor/react.production.min.js",
+  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./assets/vendor/react-dom.production.min.js"
+};
 </script>
 <script src="./support.js"></script>
 </head>
@@ -158,10 +167,6 @@
 <helmet>
 <link rel="stylesheet" href="_ds/modernist-d23fc54d-4e57-4c62-9cf6-6bc7d83ff310/styles.css">
 <script src="_ds/modernist-d23fc54d-4e57-4c62-9cf6-6bc7d83ff310/_ds_bundle.js"></script>
-<link rel="preconnect" href="https://unpkg.com" crossorigin="">
-<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin="">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; }
@@ -172,6 +177,17 @@
   .moar-dot-label { opacity: 0; transform: translateX(8px); transition: opacity .25s, transform .25s; }
   .moar-dot-mark { width: 12px; height: 3px; background: #b7b3b3; transition: width .3s cubic-bezier(.76,0,.24,1), background .3s; }
   .moar-dot[aria-current="true"] .moar-dot-mark { width: 32px; background: var(--color-accent); }
+  .moar-map { container-type: size; }
+  .moar-mapframe { position: absolute; left: 50%; top: calc(50% + 40px); transform: translate(-50%, -50%); width: min(100cqw, calc((100cqh - 100px) * .8)); aspect-ratio: 4 / 5; }
+  .moar-pin { position: absolute; width: 14px; height: 14px; padding: 0; transform: translate(-50%, -50%); background: var(--color-accent); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--color-accent); cursor: pointer; appearance: none; transition: transform .25s ease; }
+  .moar-pin[aria-current="true"] { transform: translate(-50%, -50%) scale(1.45); z-index: 2; }
+  .moar-pin-label { display: none; position: absolute; left: 22px; top: 50%; transform: translateY(-50%) scale(.69); transform-origin: 0 50%; white-space: nowrap; font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .04em; color: #fff; background: rgba(10,10,10,.85); padding: 5px 9px; }
+  .moar-pin[aria-current="true"] .moar-pin-label { display: block; }
+  .moar-maplive { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; background: rgba(10,10,10,.88); border: 2px solid #2b2b2b; }
+  .moar-maplive button { appearance: none; cursor: pointer; font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--color-accent); border: 0; padding: calc(11px + 0.02em) 16px calc(11px - 0.02em); }
+  .moar-maplive button:hover { background: var(--color-accent-600); }
+  .moar-maplive p { margin: 0; flex: 1 1 220px; font-size: 12px; line-height: 1.5; color: #9a9a9a; }
+  .moar-maplive a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
   .moar-map .leaflet-tile-pane { filter: grayscale(1) invert(.92) brightness(.85) contrast(1.05) hue-rotate(185deg); }
   .moar-map .leaflet-container { background: #101010; font-family: var(--font-body); }
   .moar-map .leaflet-top { margin-top: 86px; }
@@ -179,19 +195,19 @@
   .moar-map .leaflet-control-attribution { font-size: 10px; }
   .moar-map .leaflet-popup-content-wrapper, .moar-map .leaflet-popup-tip { border-radius: 0; box-shadow: none; border: 2px solid var(--color-text); }
   .moar-map .leaflet-popup-content { margin: 14px 16px; font-family: var(--font-body); font-size: 13px; line-height: 1.5; }
-  .moar-pin { width: 18px; height: 18px; background: var(--color-accent); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--color-accent); }
+  .moar-lpin { width: 18px; height: 18px; background: var(--color-accent); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--color-accent); }
   .moar-site[aria-current="true"] { background: #f7eef1; }
-  .moar-armed [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .moar-armed [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .5s cubic-bezier(.2,.7,.2,1), transform .5s cubic-bezier(.2,.7,.2,1); }
   .moar-armed [data-reveal].in { opacity: 1; transform: none; }
-  .moar-armed [data-rule] { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .moar-armed [data-rule] { transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .moar-armed [data-rule].in { transform: none; }
-  .moar-armed [data-anim="wipe"] { clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.76,0,.24,1); }
+  .moar-armed [data-anim="wipe"] { clip-path: inset(0 100% 0 0); transition: clip-path .6s cubic-bezier(.76,0,.24,1); }
   .moar-armed [data-anim="wipe"].in { clip-path: inset(0 0 0 0); }
-  .moar-armed [data-anim="frame"] { clip-path: inset(0 0 100% 0); transition: clip-path 1.15s cubic-bezier(.76,0,.24,1); }
+  .moar-armed [data-anim="frame"] { clip-path: inset(0 0 100% 0); transition: clip-path .7s cubic-bezier(.76,0,.24,1); }
   .moar-armed [data-anim="frame"].in { clip-path: inset(0 0 0 0); }
-  .moar-armed [data-anim="frame"] > img { transform: scale(1.12); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+  .moar-armed [data-anim="frame"] > img { transform: scale(1.12); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
   .moar-armed [data-anim="frame"].in > img { transform: none; }
-  .moar-seam { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s cubic-bezier(.76,0,.24,1); z-index: 3; }
+  .moar-seam { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.76,0,.24,1); z-index: 3; }
   .moar-seam.in { transform: none; }
   .moar-kw, .moar-nx { transition: background-color .35s ease, color .35s ease; }
   .moar-hero-img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
@@ -215,6 +231,11 @@
   .moar-panel-body h3 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(19px,1.7vw,24px); letter-spacing: -.02em; color: #fff; margin: 34px 0 12px; }
   .moar-panel-body h3:first-child { margin-top: 0; }
   .moar-panel-body p { margin: 0 0 12px; }
+  .moar-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; background: linear-gradient(180deg, transparent, rgba(5,7,13,.88)); font-family: var(--font-heading); font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+  .moar-cap:empty { display: none; }
+  .moar-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; padding: 0; }
+  .moar-facts li { font-family: var(--font-heading); font-weight: 800; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #fff; border: 2px solid #2b2b2b; padding: calc(7px + 0.02em) 11px calc(7px - 0.02em); }
+  .moar-gal > .moar-wide { grid-column: 1 / -1; }
   .moar-panel-body strong { color: #fff; font-weight: 700; }
   @keyframes moar-panel-in { from { transform: translateX(100%) } to { transform: translateX(0) } }
   @keyframes moar-veil-in { from { opacity: 0 } to { opacity: 1 } }
@@ -317,7 +338,7 @@
 
     /* Ou nous trouver — la carte passe sous le tableau : la bordure
        structurante doit suivre le changement d'axe. */
-    #carte > .moar-map { border-left: 0 !important; border-top: 2px solid #2b2b2b; min-height: 320px !important; }
+    #carte > .moar-map { border-left: 0 !important; border-top: 2px solid #2b2b2b; min-height: 520px !important; }
   }
 
   @media (max-width: 480px) {
@@ -390,7 +411,7 @@
 
   <section class="moar-chapter" id="accueil" data-screen-label="Accueil" style="position: relative; min-height: 100svh; background: #05070d; color: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: stretch; padding-top: 76px">
     <div class="moar-hero-img" style="position: relative; min-height: 320px; margin-right: clamp(-140px,-8vw,-24px); z-index: 0">
-      <img src="./assets/img/hero-capitaine-casque-xr.png" fetchpriority="high" decoding="async" alt="Capitaine coiffé d'un bicorne portant des jumelles de réalité augmentée" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; animation: moar-drift 9s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 34%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%), linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 34%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%), linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); mask-composite: intersect">
+      <img src="./assets/img/hero-capitaine-casque-xr.webp" fetchpriority="high" decoding="async" alt="Capitaine coiffé d'un bicorne portant des jumelles de réalité augmentée" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; animation: moar-drift 9s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 34%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%), linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.55) 16%, #000 34%, #000 52%, rgba(0,0,0,.55) 78%, transparent 100%), linear-gradient(180deg, #000 0%, #000 78%, transparent 100%); mask-composite: intersect">
     </div><div class="moar-hero-copy" style="padding: clamp(40px,6vw,88px) clamp(20px,5vw,72px); display: flex; flex-direction: column; justify-content: center; gap: 28px; container-type: inline-size; min-width: 0; position: relative; z-index: 1; width: 100%; max-width: 787px">
       <h1 data-reveal="" style="display: flex; align-self: stretch; max-width: 100%; margin: 0 0 clamp(24px,4vw,64px)">
         <img class="moar-hero-logo" src="./assets/brand/logo-manoar-blanc.png" alt="Man'O'AR — réalité augmentée, virtuelle et mixte (XR) pour la médiation du patrimoine maritime" style="width: 542px; max-width: 100%; height: auto; display: block">
@@ -435,7 +456,7 @@
         </div>
         <figure style="margin: 0">
           <div data-anim="frame" data-reveal="" style="position: relative; aspect-ratio: 4 / 3; background: var(--color-surface); overflow: hidden">
-            <img src="./assets/img/expertise-coque-maquette.jpg" alt="Détail de coque d'une maquette de navire de ligne" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
+            <img src="./assets/img/expertise-coque-maquette.webp" alt="Détail de coque d'une maquette de navire de ligne" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
           </div>
         </figure>
       </div>
@@ -453,7 +474,7 @@
     <div style="max-width: 1440px; margin: 0 auto; width: 100%; border-top: 2px solid var(--color-divider); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))">
       <article data-reveal="" style="border-right: 2px solid var(--color-divider); border-bottom: 2px solid var(--color-divider)">
         <div data-anim="frame" data-reveal="" style="aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-surface); border-bottom: 2px solid var(--color-divider)">
-          <img src="./assets/img/expertise-casque-realite-mixte.jpg" alt="Flotte en réalité augmentée sur le bassin du Vieux-Port de La Rochelle" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
+          <img src="./assets/img/expertise-casque-realite-mixte.webp" alt="Flotte en réalité augmentée sur le bassin du Vieux-Port de La Rochelle" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
         </div>
         <div style="padding: clamp(20px,2.2vw,32px) clamp(20px,2.6vw,38px)">
           <div style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">DÉVELOPPEMENT LOGICIEL</div>
@@ -463,7 +484,7 @@
       </article>
       <article data-reveal="" style="border-right: 2px solid var(--color-divider); border-bottom: 2px solid var(--color-divider)">
         <div data-anim="frame" data-reveal="" style="aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-surface); border-bottom: 2px solid var(--color-divider)">
-          <img src="./assets/img/expertise-systeme-embarque.jpg" alt="Dispositif motorisé développé à l'atelier" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; transform: rotate(-90deg) scale(1.6); object-fit: cover">
+          <img src="./assets/img/expertise-systeme-embarque.webp" alt="Dispositif motorisé développé à l'atelier" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; transform: rotate(-90deg) scale(1.6); object-fit: cover">
         </div>
         <div style="padding: clamp(20px,2.2vw,32px) clamp(20px,2.6vw,38px)">
           <div style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">DÉVELOPPEMENT MATÉRIEL</div>
@@ -473,7 +494,7 @@
       </article>
       <article data-reveal="" style="border-bottom: 2px solid var(--color-divider)">
         <div data-anim="frame" data-reveal="" style="aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-surface); border-bottom: 2px solid var(--color-divider)">
-          <img src="./assets/img/expertise-pont-navire-1757.png" alt="Pont d'un navire de ligne restitué en réalité mixte, équipage en poste" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
+          <img src="./assets/img/expertise-pont-navire-1757.webp" alt="Pont d'un navire de ligne restitué en réalité mixte, équipage en poste" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
         </div>
         <div style="padding: clamp(20px,2.2vw,32px) clamp(20px,2.6vw,38px)">
           <div style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 12px">EXPLOITATION</div>
@@ -537,7 +558,10 @@
           <hr style="height: 2px; border: 0; background: #2b2b2b; margin: 0 0 clamp(28px,3.4vw,40px)">
           <div class="moar-panel-body" style="font-size: 15px; line-height: 1.75; color: #c9c9c9; max-width: 58ch">
             <sc-if value="{{ isNavires }}" hint-placeholder-val="{{ false }}">
-              <div><h3>De la réplique navale au navire immersif</h3><p>Chaque Man’O’AR est avant tout une <strong>pièce unique</strong>, réalisée par des artisans spécialisés dans l’art de la réplique navale. Sa construction mobilise plusieurs savoir-faire pendant plusieurs mois, dans un travail où minutie, patience et engagement sont indispensables.</p><p>Coque, gréement, membrures, ponts et superstructures sont réalisés selon les principes du modélisme d’arsenal, avant d’accueillir les systèmes embarqués qui transforment progressivement le modèle en un véritable <strong>navire immersif</strong>.</p><h3>Un patrimoine maritime à vivre</h3><p>Déployés autour d’un bassin de navigation, les Man’O’AR deviennent le support d’une expérience à la fois physique et numérique. <br><br>Leur évolution sur l’eau constitue un spectacle pour le public, tandis que chaque pilote, équipé d’un casque de réalité mixte, prend part à une aventure maritime interactive.<br><br></p><p>Guidé par le récit d’une figure historique, chaque joueur explore l’univers du navire et manipule divers objets (tricorne, longue-vue, carte, livres, etc.) grâce à des interactions intuitives reposant sur le mouvement des mains.<br><br></p><p>L’expérience associe ainsi <strong>la matérialité d’un modèle naval artisanal à la richesse d’un environnement immersif</strong>, pour faire découvrir le patrimoine maritime de façon originale.</p>
+              <div><p><strong>Man’O’AR: Bounty</strong> est le premier récit de la plateforme Man’O’AR : une aventure originale autour du patrimoine maritime.</p>
+              <ul class="moar-facts"><li>Réalité mixte</li><li>Suivi des mains, sans manette</li><li>20 à 40 minutes</li><li>Grand public, dès 13 ans</li></ul>
+              <h3>Prenez la barre</h3><p>Depuis un poste de pilotage augmenté, le joueur prend la barre d’un modèle réduit motorisé et connecté.</p><p>Chaque modèle constitue une <strong>pièce unique</strong>, réalisée à la main par des artisans spécialisés dans la réplique navale. La conception et l’intégration, en interne, des systèmes électroniques et embarqués viennent compléter ce travail artisanal pour donner naissance à un <strong>navire immersif</strong>.</p>
+              <h3>Sur les traces de la Bounty</h3><p>Partez sur les traces de la HMS Bounty, de son départ vers Tahiti jusqu’à l’épopée qui conduisit une partie de son équipage jusqu’à Pitcairn.</p><p>Dans la cabine du capitaine, les objets racontent leur propre histoire : carte, globe, loupe ou plume, chacun recèle un indice à découvrir. À vous de les manipuler, d’ouvrir les livres de bord et de reconstituer, au fil de vos découvertes, les grandes étapes de cette aventure maritime.</p>
               <a href="https://www.defense.gouv.fr/marine/400-ans-marine/400-ans-marine-nationale" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 20px; margin: clamp(24px,3vw,32px) 0 0; padding: 18px 20px; border: 2px solid #2b2b2b; text-decoration: none; color: #fff; transition: border-color .3s ease, background-color .3s ease" style-hover="border-color: var(--color-accent); background-color: #161616">
                 <img src="./assets/partners/marine-nationale-400-ans.png" alt="Label 400 ans de la Marine nationale" loading="lazy" decoding="async" style="height: 72px; width: auto; flex: none">
                 <span style="font-family: var(--font-heading); font-weight: 800; font-size: 15px; line-height: 1.35; letter-spacing: -.01em">Ce projet a obtenu le label 400 ans de la Marine.</span>
@@ -549,16 +573,13 @@
             <sc-if value="{{ isBatailles }}" hint-placeholder-val="{{ false }}">
               <div><h3>MnM Rochefort - un partenaire privilégié</h3><div><div style="text-align: justify"></div><div style="margin: 0; text-align: justify"><p class="isSelectedEnd"><br>À l’occasion des <strong>Nuits européennes des musées</strong>, Man’O’AR a conçu et développé des expériences virtuelles consacrées à l’histoire de la Marine, proposées au grand public au Musée national de la Marine de Rochefort. <br><strong><br>Parmi les premiers partenaires du projet, le musée a accompagné Man’O’AR dès les premières étapes de son développement, à travers plusieurs rencontres et collaborations en 2023 et 2024.</strong></p><p>Les Nuits européennes des musées constituent un temps fort de la programmation annuelle du musée. <br><br>Ces rendez-vous ont offert un cadre privilégié pour proposer au public une approche interactive et immersive du patrimoine maritime, à travers des expériences spécialement conçues pour l’occasion.</p></div><div><br></div></div></div>
             </sc-if>
-            <sc-if value="{{ isEvenements }}" hint-placeholder-val="{{ false }}">
-              <div><h3>Le plus important salon du modélisme en France</h3><div style="text-align: justify"><p class="isSelectedEnd"><br>À l’occasion du <strong>Salon international de modélisme</strong>, Man’O’AR a présenté au grand public plusieurs de ses dispositifs développés autour du modélisme naval et des technologies immersives. <br><br>Cette présence a permis de faire découvrir différentes façons d’interagir avec les navires miniatures et d’en expérimenter le pilotage.<br><br></p><p>Une occasion de présenter dans un contexte différent, les différents dispositifs développés par Man’O’AR au sein de l’un des principaux rendez-vous consacrés au modélisme en France.</p></div></div>
-            </sc-if>
           </div>
           <sc-if value="{{ hasGallery }}" hint-placeholder-val="{{ false }}">
             <div style="margin-top: clamp(36px,4.5vw,60px)">
               <div style="font-family: var(--font-heading); font-weight: 800; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #8f8f8f; margin-bottom: 14px">Visuels</div>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2px; background: #2b2b2b; border: 2px solid #2b2b2b">
-                <sc-for list="{{ current.gallery }}" as="g" hint-placeholder-count="2">
-                  <div role="img" aria-label="{{ g.alt }}" style="aspect-ratio: 4 / 3; background-color: #161616; background-image: url({{ g.src }}); background-size: cover; background-position: 50% 50%"></div>
+              <div class="moar-gal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 2px; background: #2b2b2b; border: 2px solid #2b2b2b">
+                <sc-for list="{{ galleryItems }}" as="g" hint-placeholder-count="2">
+                  <div role="img" class="{{ g.cls }}" aria-label="{{ g.alt }}" style="position: relative; aspect-ratio: {{ g.ratio }}; background-color: #161616; background-image: url({{ g.src }}); background-size: cover; background-position: 50% 50%"><span class="moar-cap">{{ g.cap }}</span></div>
                 </sc-for>
               </div>
             </div>
@@ -587,7 +608,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 2px; background: var(--color-divider); border: 2px solid var(--color-divider)">
         <a data-reveal="" href="https://www.instagram.com/reel/C22Lg0APgAL/" target="_blank" rel="noopener" style="background: var(--color-bg); display: block; color: var(--color-text)">
           <div data-anim="frame" data-reveal="" style="position: relative; aspect-ratio: 4 / 5; background: var(--color-surface); overflow: hidden">
-            <img src="assets/photos/canon-marais.jpg" alt="Canon sur son affût, au bord du marais" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
+            <img src="assets/photos/canon-marais.webp" alt="Canon sur son affût, au bord du marais" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
           </div>
           <div style="padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
             <span style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase">Reel · 2024</span>
@@ -596,7 +617,7 @@
         </a>
         <a data-reveal="" href="https://www.instagram.com/reel/CzElbgJN4tB/" target="_blank" rel="noopener" style="background: var(--color-bg); display: block; color: var(--color-text)">
           <div data-anim="frame" data-reveal="" style="position: relative; aspect-ratio: 4 / 5; background: var(--color-surface); overflow: hidden">
-            <img src="assets/photos/atelier-maquette.jpg" alt="Maquette gréée en cours de montage à l'atelier" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
+            <img src="assets/photos/atelier-maquette.webp" alt="Maquette gréée en cours de montage à l'atelier" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
           </div>
           <div style="padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
             <span style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase">Reel · 2023</span>
@@ -605,7 +626,7 @@
         </a>
         <a data-reveal="" href="https://www.instagram.com/reel/Cw-9--FoWWF/" target="_blank" rel="noopener" style="background: var(--color-bg); display: block; color: var(--color-text)">
           <div data-anim="frame" data-reveal="" style="position: relative; aspect-ratio: 4 / 5; background: var(--color-surface); overflow: hidden">
-            <img src="assets/practice.png" alt="Séance d'entraînement filmée pour Instagram" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
+            <img src="assets/practice.webp" alt="Séance d'entraînement filmée pour Instagram" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
           </div>
           <div style="padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
             <span style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase">Reel · 2023</span>
@@ -614,7 +635,7 @@
         </a>
         <a data-reveal="" href="https://www.instagram.com/p/CxSlrtMtYk6/" target="_blank" rel="noopener" style="background: var(--color-bg); display: block; color: var(--color-text)">
           <div data-anim="frame" data-reveal="" style="position: relative; aspect-ratio: 4 / 5; background: var(--color-surface); overflow: hidden">
-            <img src="assets/escape.png" alt="Publication Instagram autour d'une manipulation" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
+            <img src="assets/escape.webp" alt="Publication Instagram autour d'une manipulation" loading="lazy" decoding="async" class="grayscale" style="width: 100%; height: 100%; object-fit: cover">
           </div>
           <div style="padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
             <span style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase">Post · 2023</span>
@@ -634,7 +655,7 @@
       </div>
       <hr data-rule="" style="height: 2px; border: 0; background: #2b2b2b; margin: 0 0 clamp(24px,3vw,36px)">
       <h2 style="font-family: var(--font-heading); font-weight: 800; font-size: min(96px, 13cqw, 9vw); line-height: .92; letter-spacing: -.045em; margin: 0 0 24px; color: #fff; max-width: 652px">Nos points <br>d'ancrage</h2>
-      <p data-reveal="" style="margin: 0 0 clamp(24px,3vw,36px); font-size: 15px; line-height: 1.7; color: #c9c9c9; max-width: 48ch; text-align: justify">Atelier, sites d’animation et lieux partenaires. Sélectionnez une ligne du tableau pour localiser le site sur la carte.</p>
+      <p data-reveal="" style="margin: 0 0 clamp(24px,3vw,36px); font-size: 15px; line-height: 1.7; color: #c9c9c9; max-width: 48ch; text-align: justify">Atelier, sites d’animation et lieux partenaires. Sélectionnez une ligne du tableau pour localiser le site sur la carte, ou affichez la carte interactive pour l’explorer.</p>
       <div class="moar-sitetable" style="border: 2px solid #2b2b2b; overflow: hidden">
         <div class="moar-sitehead" style="display: grid; grid-template-columns: 1.4fr 1fr minmax(0, 110px) minmax(0, 150px); gap: 0; background: #161616; border-bottom: 2px solid #2b2b2b; font-family: var(--font-heading); font-weight: 800; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8f8f8f">
           <div style="padding: 12px 16px">Site</div>
@@ -656,8 +677,22 @@
         </div>
       </div>
     </div>
-    <div class="moar-map" style="position: relative; min-height: 420px; border-left: 2px solid #2b2b2b; overflow: hidden; background: #161616">
-      <div ref="{{ mapRef }}" style="position: absolute; inset: 0"></div>
+    <div class="moar-map" style="position: relative; min-height: 420px; border-left: 2px solid #2b2b2b; overflow: hidden; background: #0d1018">
+      <div ref="{{ mapRef }}" style="position: absolute; inset: 0; display: {{ mapDisplay }}"></div>
+      <sc-if value="{{ mapStatic }}" hint-placeholder-val="{{ true }}">
+      <div>
+      <div class="moar-mapframe">
+        <img src="./assets/img/carte-sites.webp" alt="Carte de situation : Paris, Rochefort et l'île Maurice" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%">
+        <sc-for list="{{ sites }}" as="site" hint-placeholder-count="2">
+          <button type="button" class="moar-pin" aria-current="{{ site.active }}" aria-label="{{ site.name }}" onClick="{{ site.select }}" style="left: {{ site.x }}; top: {{ site.y }}"><span class="moar-pin-label">{{ site.name }}</span></button>
+        </sc-for>
+      </div>
+      <div class="moar-maplive">
+        <button type="button" onClick="{{ enableMap }}">{{ mapButton }}</button>
+        <p>Les fonds de carte sont alors chargés depuis OpenStreetMap, qui reçoit votre adresse IP. <a href="./confidentialite.html#traitements">En savoir plus</a></p>
+      </div>
+      </div>
+      </sc-if>
     </div>
   </section>
 
@@ -707,7 +742,7 @@
   <footer style="background: #0a0a0a; color: #9a9a9a; padding: 36px clamp(20px,5vw,72px); border-top: 2px solid #2b2b2b">
     <div style="max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 12px; letter-spacing: .04em">
       <span>© Man'O'AR · <a href="./mentions-legales.html" style="color: #fff; text-decoration: underline; text-underline-offset: 3px">Mentions légales</a> · <a href="./confidentialite.html" style="color: #fff; text-decoration: underline; text-underline-offset: 3px">Confidentialité et données personnelles</a></span>
-      <span>Fond cartographique : OpenStreetMap</span>
+      <span>Fond de carte : © contributeurs d'OpenStreetMap</span>
     </div>
   </footer>
 
@@ -739,22 +774,39 @@ const SITES = [
   // Ajoutez ici vos autres sites : { name, kind, address, lat, lng, zoom }
 ];
 
+// Carte statique assets/img/carte-sites.webp : tuiles OpenStreetMap z4, x 7-10, y 5-9
+// (1024 x 1280 px), recolorees une fois pour toutes. Plus aucun appel a un tiers
+// au chargement. Pour ajouter un site : lat/lng suffisent tant qu'il tient dans le cadre.
+function project(lat, lng) {
+  const r = Math.PI / 180;
+  const px = (lng + 180) / 360 * 4096;
+  const py = (1 - Math.log(Math.tan(lat * r) + 1 / Math.cos(lat * r)) / Math.PI) / 2 * 4096;
+  return [((px - 1792) / 1024 * 100).toFixed(2), ((py - 1280) / 1280 * 100).toFixed(2)];
+}
+
 const EXPERIENCES = [
   {
     id: 'navires',
-    kicker: 'Projet phare',
-    title: "Navires immersifs (Man'O'AR)",
-    meta: "Robots - Réalité mixte - Patrimoine",
-    tagline: "Un jeu immersif unique en France",
-    image: './assets/img/navires-vue-depuis-le-pont.png',
-    alt: "Vue depuis le pont d'une réplique navale, gréement et voiles au premier plan",
+    kicker: 'Premier récit',
+    title: "Man'O'AR: Bounty",
+    meta: "Réalité mixte - Robots - Histoire",
+    tagline: "Une expérience immersive unique en France",
+    image: './assets/img/bounty-pilote.webp',
+    cardImage: './assets/img/navires-mutinerie-bounty.webp',
+    imgPos: '50% 50%',
+    alt: "Joueur équipé d'un casque de réalité mixte pilotant un navire devant le bassin de navigation",
+    cardAlt: "Gravure d'époque représentant la mutinerie de la Bounty",
+    galleryRatio: '4 / 3',
     gallery: [
-      { src: './assets/img/navires-mutinerie-bounty.png', alt: "Gravure d'époque représentant la mutinerie du Bounty" },
-      { src: './assets/img/navires-entrepont.png', alt: "Entrepont du navire restitué en réalité mixte" },
-      { src: './assets/img/navires-longue-vue-tribord.png', alt: "Vue à la longue-vue sur les répliques navales, cadran Tribord" },
-      { src: './assets/img/navires-combat-naval.jpg', alt: "Combat naval entre deux répliques sur la Sèvre, tirs et fumée" },
-      { src: './assets/img/navires-fin-de-partie.png', alt: "Écran de fin de partie de l'expérience immersive" },
-      { src: './assets/img/navires-rendu-pont-3d.png', alt: "Rendu 3D du pont du navire, timonerie et canons" }
+      { src: './assets/img/bounty-logo.webp', alt: "Logo Man'O'AR BOUNTY sur fond noir" },
+      { src: './assets/img/bounty-barre.webp', cap: 'Utilisez vos mains', alt: "La barre à roue du navire, seule sur son plancher de pont" },
+      { src: './assets/img/bounty-secrets.webp', cap: 'Percez les secrets', alt: "Table à cartes et globe céleste dans la cabine du capitaine" },
+      { src: './assets/img/bounty-tahiti.webp', cap: 'Revivez une épopée', alt: "Le souvenir de Tahiti se forme en nuage de points devant les fenêtres de poupe" },
+      { src: './assets/img/bounty-cloche.webp', cap: 'Sonnez le départ', alt: "Cloche du navire sur le pont, mains du joueur au premier plan" },
+      { src: './assets/img/bounty-grade.webp', cap: 'Montez en grade', alt: "Insigne doré qui apparaît dans la cabine du capitaine" },
+      { src: './assets/img/bounty-poste.webp', cap: 'Poste de pilotage', alt: "Poste de pilotage augmenté : barre, cloche et caisses sur un plancher de pont" },
+      { src: './assets/img/bounty-cabine.webp', cap: 'Grande cabine', alt: "La grande cabine de la Bounty, avec l'île de Pitcairn devant les fenêtres de poupe" },
+      { src: './assets/img/bounty-artisanat.webp', wide: true, ratio: '3 / 1', cap: 'Artisanat : des répliques assemblées à la main', alt: "Quatre plans de l'atelier : plan de pont, pont en bois, peinture d'une coque, détail de bastingage" }
     ]
   },
   {
@@ -763,13 +815,13 @@ const EXPERIENCES = [
     title: 'Naviscope',
     meta: "Objets connectés - Impression 3D - Interaction",
     tagline: "Un contrôleur interactif pour petits & grands",
-    image: './assets/img/naviscope-jeune-visiteur.jpg',
+    image: './assets/img/naviscope-jeune-visiteur.webp',
     imgPos: '65% 50%',
     alt: "Jeune visiteur observant la Sèvre à travers le Naviscope depuis la berge",
     gallery: [
-      { src: './assets/img/naviscope-visiteurs-berge.jpg', alt: "Deux visiteurs équipés de Naviscopes devant la flotte de répliques navales sur la Sèvre" },
-      { src: './assets/img/naviscope-duo-visiteurs.jpg', alt: "Deux visiteurs posant avec leur Naviscope devant la flotte de répliques navales" },
-      { src: './assets/img/naviscope-vue-optique.jpg', alt: "Vue à travers l'optique du Naviscope : le pont d'une réplique navale en réalité augmentée" }
+      { src: './assets/img/naviscope-visiteurs-berge.webp', alt: "Deux visiteurs équipés de Naviscopes devant la flotte de répliques navales sur la Sèvre" },
+      { src: './assets/img/naviscope-duo-visiteurs.webp', alt: "Deux visiteurs posant avec leur Naviscope devant la flotte de répliques navales" },
+      { src: './assets/img/naviscope-vue-optique.webp', alt: "Vue à travers l'optique du Naviscope : le pont d'une réplique navale en réalité augmentée" }
     ]
   },
   {
@@ -778,28 +830,15 @@ const EXPERIENCES = [
     title: 'Nuit européenne des musées (MnM)',
     meta: "Réalité virtuelle - Médiation culturelle",
     tagline: "Immersions en réalité virtuelle au Musée national de la Marine",
-    image: './assets/img/musees-banniere.png',
+    image: './assets/img/musees-banniere.webp',
     alt: "Vue immersive depuis le pont d'un navire, visuel de la Nuit européenne des musées",
     gallery: [
-      { src: './assets/img/musees-porte-monumentale.jpg', alt: "Porte monumentale du musée de la Marine éclairée de nuit" },
-      { src: './assets/img/musees-public-dispositif.jpg', alt: "Public découvrant le dispositif immersif dans une salle du musée de la Marine" },
-      { src: './assets/img/musees-visiteur-casque.jpg', alt: "Jeune visiteur équipé d'un casque de réalité mixte devant la projection d'une carte ancienne" },
-      { src: './assets/img/musees-casque-carte-ancienne.jpg', alt: "Visiteuse équipée d'un casque de réalité mixte devant une carte ancienne projetée" },
-      { src: './assets/img/musees-mediation-atelier.jpg', alt: "Visiteurs traversant les salles du musée pendant la Nuit européenne des musées" },
-      { src: './assets/img/musees-vue-salle.jpg', alt: "Maquette de navire sous vitrine dans une salle du musée de la Marine" }
-    ]
-  },
-  {
-    id: 'evenements',
-    kicker: 'Événementiel',
-    title: 'Salon du modélisme (Savoie Expo)',
-    meta: 'Modélisme - Technologies',
-    tagline: "Animations interactives au salon Savoie Expo",
-    image: './assets/img/salon-bassin-navigation.jpg',
-    alt: "Public massé autour du bassin de navigation dans le hall du salon de modélisme",
-    gallery: [
-      { src: './assets/img/salon-pilote-casque-xr.png', alt: "Visiteur équipé d'un casque de réalité mixte pilotant un navire sur le stand" },
-      { src: './assets/img/salon-enfant-naviscope.jpg', alt: "Enfant observant une réplique navale au Naviscope depuis le bord du bassin" }
+      { src: './assets/img/musees-porte-monumentale.webp', alt: "Porte monumentale du musée de la Marine éclairée de nuit" },
+      { src: './assets/img/musees-public-dispositif.webp', alt: "Public découvrant le dispositif immersif dans une salle du musée de la Marine" },
+      { src: './assets/img/musees-visiteur-casque.webp', alt: "Jeune visiteur équipé d'un casque de réalité mixte devant la projection d'une carte ancienne" },
+      { src: './assets/img/musees-casque-carte-ancienne.webp', alt: "Visiteuse équipée d'un casque de réalité mixte devant une carte ancienne projetée" },
+      { src: './assets/img/musees-mediation-atelier.webp', alt: "Visiteurs traversant les salles du musée pendant la Nuit européenne des musées" },
+      { src: './assets/img/musees-vue-salle.webp', alt: "Maquette de navire sous vitrine dans une salle du musée de la Marine" }
     ]
   },
 ];
@@ -808,7 +847,7 @@ const CHAPTERS = [
   { id: 'accueil', label: 'Accueil' },
   { id: 'entreprise', label: "entreprise" },
   { id: 'expertise', label: 'Expertise' },
-  { id: 'experiences', label: 'Modélisme - Technologie - Grand public' },
+  { id: 'experiences', label: 'Créations' },
   { id: 'reseaux', label: "Fil d'actus" },
   { id: 'carte', label: 'Où nous trouver' },
   { id: 'contact', label: 'Contact' }
@@ -818,10 +857,11 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.progressRef = React.createRef();
+    this.railRef = React.createRef();
     this.mapRef = React.createRef();
     this._markers = [];
-    this.railRef = React.createRef();
-    this.state = { isDesktop: true, menuOpen: false, activeSite: 0, activeChapter: 'accueil', openExp: null };
+    this.state = { isDesktop: true, menuOpen: false, activeSite: 0, activeChapter: 'accueil', openExp: null, mapLive: false, mapLoading: false };
+    this.enableMap = () => this._enableMap();
     this.openExp = (id) => this.setState({ openExp: id });
     this.closePanel = () => this.setState({ openExp: null });
     this.railPrev = () => this._railBy(-1);
@@ -885,7 +925,7 @@ class Component extends DCLogic {
           if (!e.isIntersecting) return;
           const sibs = Array.from(e.target.parentElement ? e.target.parentElement.children : []);
           const i = Math.max(0, sibs.indexOf(e.target));
-          e.target.style.transitionDelay = Math.min(i * 70, 350) + 'ms';
+          e.target.style.transitionDelay = Math.min(i * 40, 120) + 'ms';
           e.target.classList.add('in');
           this._io.unobserve(e.target);
         });
@@ -905,7 +945,7 @@ class Component extends DCLogic {
       }, 4000);
       this._safety = setTimeout(() => {
         document.querySelectorAll('[data-reveal],[data-rule],[data-seam]').forEach(el => el.classList.add('in'));
-      }, 6000);
+      }, 2500);
     }
 
     this._chapterIo = new IntersectionObserver((entries) => {
@@ -940,8 +980,6 @@ class Component extends DCLogic {
     document.documentElement.lang = 'fr';
     this._onKey = (e) => { if (e.key === 'Escape' && this.state.openExp) this.closePanel(); };
     window.addEventListener('keydown', this._onKey);
-
-    this._bootMap();
 
     // Ancre d'arrivee. La page etant rendue cote client, la section ciblee
     // n'existe pas encore quand le navigateur traite le fragment de l'URL :
@@ -996,37 +1034,47 @@ class Component extends DCLogic {
     document.documentElement.classList.toggle('moar-snap', on);
   }
 
+  _selectSite(i) {
+    this.setState({ activeSite: i });
+    const s = SITES[i];
+    if (this._map) this._map.flyTo([s.lat, s.lng], s.zoom || 15, { duration: .8 });
+    if (this._markers[i]) this._markers[i].openPopup();
+  }
+
+  // Carte interactive : rien n'est demande a OpenStreetMap tant que le visiteur
+  // n'a pas clique. Leaflet est servi par le site (assets/vendor/leaflet).
+  _enableMap() {
+    if (this.state.mapLive || this.state.mapLoading) return;
+    this.setState({ mapLoading: true });
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = './assets/vendor/leaflet/leaflet.css';
+    document.head.appendChild(css);
+    const js = document.createElement('script');
+    js.src = './assets/vendor/leaflet/leaflet.js';
+    js.onload = () => this.setState({ mapLive: true, mapLoading: false }, () => this._bootMap());
+    js.onerror = () => this.setState({ mapLoading: false });
+    document.head.appendChild(js);
+  }
+
   _bootMap() {
-    if (!window.L || !this.mapRef.current) {
-      this._mapT = setTimeout(() => this._bootMap(), 150);
-      return;
-    }
-    const L = window.L;
-    const map = L.map(this.mapRef.current, { scrollWheelZoom: false, zoomControl: true });
+    const L = window.L, el = this.mapRef.current;
+    if (!L || !el || this._map) return;
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
     this._map = map;
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-    const icon = L.divIcon({ className: '', html: '<div class="moar-pin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+    const icon = L.divIcon({ className: '', html: '<div class="moar-lpin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
     SITES.forEach((s, i) => {
       const m = L.marker([s.lat, s.lng], { icon, title: s.name }).addTo(map);
       m.bindPopup('<strong>' + s.name + '</strong><br>' + s.address);
       m.on('click', () => this.setState({ activeSite: i }));
       this._markers.push(m);
     });
-    if (SITES.length > 1) {
-      map.fitBounds(SITES.map(s => [s.lat, s.lng]), { padding: [70, 70], maxZoom: 13 });
-    } else {
-      map.setView([SITES[0].lat, SITES[0].lng], SITES[0].zoom || 14);
-    }
-    setTimeout(() => map.invalidateSize(), 300);
-    this._resize = () => { if (this._map) this._map.invalidateSize(); };
+    const s = SITES[this.state.activeSite];
+    map.fitBounds(SITES.map(x => [x.lat, x.lng]), { padding: [70, 70], maxZoom: 13 });
+    if (this.state.activeSite) map.setView([s.lat, s.lng], s.zoom || 15);
+    this._resize = () => map.invalidateSize();
     window.addEventListener('resize', this._resize);
-  }
-
-  _selectSite(i) {
-    this.setState({ activeSite: i });
-    const s = SITES[i];
-    if (this._map) this._map.flyTo([s.lat, s.lng], s.zoom || 15, { duration: .8 });
-    if (this._markers[i]) this._markers[i].openPopup();
+    setTimeout(this._resize, 300);
   }
 
   componentWillUnmount() {
@@ -1038,13 +1086,12 @@ class Component extends DCLogic {
     if (this._safety) clearTimeout(this._safety);
     if (this._moStop) clearTimeout(this._moStop);
     if (this._rafId) cancelAnimationFrame(this._rafId);
-    if (this._mapT) clearTimeout(this._mapT);
-    if (this._map) this._map.remove();
-    if (this._resize) window.removeEventListener('resize', this._resize);
     if (this._mq) this._mq.removeEventListener('change', this._onMq);
     document.documentElement.classList.remove('moar-snap');
     window.removeEventListener('scroll', this._onScroll);
     if (this._onKey) window.removeEventListener('keydown', this._onKey);
+    if (this._map) this._map.remove();
+    if (this._resize) window.removeEventListener('resize', this._resize);
     document.body.style.overflow = '';
   }
 
@@ -1064,21 +1111,26 @@ class Component extends DCLogic {
       menuLabel: this.state.menuOpen ? 'Fermer le menu' : 'Ouvrir le menu',
       toggleMenu: this.toggleMenu,
       closeMenu: this.closeMenu,
-      mapRef: this.mapRef,
       railRef: this.railRef,
+      mapRef: this.mapRef,
+      mapStatic: !this.state.mapLive,
+      mapDisplay: this.state.mapLive ? 'block' : 'none',
+      mapButton: this.state.mapLoading ? 'Chargement…' : 'Afficher la carte interactive',
+      enableMap: this.enableMap,
       railPrev: this.railPrev,
       railNext: this.railNext,
       panelOpen: !!current,
       closePanel: this.closePanel,
       current: current || EXPERIENCES[0],
       hasGallery: !!(current && current.gallery && current.gallery.length),
+      galleryRatio: (current && current.galleryRatio) || '4 / 3',
+      galleryItems: current && current.gallery ? current.gallery.map(g => ({ src: g.src, alt: g.alt, cap: g.cap || '', ratio: g.ratio || (g.wide ? '2 / 1' : ((current.galleryRatio) || '4 / 3')), cls: g.wide ? 'moar-wide' : '' })) : [],
       isNavires: id === 'navires',
       isNaviscope: id === 'naviscope',
       isBatailles: id === 'batailles',
-      isEvenements: id === 'evenements',
       experiences: EXPERIENCES.map(e => ({
         id: e.id, kicker: e.kicker, title: e.title, meta: e.meta,
-        image: e.image, alt: e.alt,
+        image: e.cardImage || e.image, alt: e.cardAlt || e.alt, imgPos: e.imgPos || '50% 50%',
         open: () => this.openExp(e.id)
       })),
       chapters: CHAPTERS.map(c => ({
@@ -1092,6 +1144,7 @@ class Component extends DCLogic {
         address: s.address,
         url: s.url,
         host: s.url ? s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '',
+        x: project(s.lat, s.lng)[0] + '%', y: project(s.lat, s.lng)[1] + '%',
         active: this.state.activeSite === i ? 'true' : 'false',
         select: () => this._selectSite(i),
         stop: (e) => e.stopPropagation(),

@@ -2,7 +2,7 @@
 
 > Man'O'AR conçoit des expériences immersives mêlant réalité augmentée, virtuelle et mixte, robotique et modélisme naval pour la médiation du patrimoine maritime.
 
-Man'O'AR est une société française qui développe des dispositifs interactifs pour les musées, les lieux patrimoniaux et les événements : navires immersifs miniatures, Naviscope, expériences XR, objets connectés et médiation culturelle.
+Man'O'AR est une société française qui développe des dispositifs interactifs pour les musées, les lieux patrimoniaux et les événements : Man'O'AR: Bounty (premier récit immersif, consacré à la Bounty), navires immersifs miniatures, Naviscope, expériences XR, objets connectés et médiation culturelle.
 
 ## Contenu principal
 
