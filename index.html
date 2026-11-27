@@ -560,7 +560,7 @@ window.__resources = {
             <sc-if value="{{ isNavires }}" hint-placeholder-val="{{ false }}">
               <div><p><strong>Man’O’AR: Bounty</strong> est le premier récit de la plateforme Man’O’AR : une aventure originale autour du patrimoine maritime.</p>
               <ul class="moar-facts"><li>Réalité mixte</li><li>Suivi des mains, sans manette</li><li>20 à 40 minutes</li><li>Grand public, dès 13 ans</li></ul>
-              <h3>Prenez la barre</h3><p>Depuis un poste de pilotage augmenté, le joueur prend la barre d’un modèle réduit motorisé et connecté.</p><p>Chaque modèle constitue une <strong>pièce unique</strong>, réalisée à la main par des artisans spécialisés dans la réplique navale. La conception et l’intégration, en interne, des systèmes électroniques et embarqués viennent compléter ce travail artisanal pour donner naissance à un <strong>navire immersif</strong>.</p>
+              <h3>Navire immersif</h3><p>Depuis un poste de pilotage augmenté, le joueur prend la barre d’un modèle réduit motorisé et connecté.</p><p>Chaque modèle constitue une <strong>pièce unique</strong>, réalisée à la main par des artisans spécialisés dans la réplique navale. La conception et l’intégration, en interne, des systèmes électroniques et embarqués viennent compléter ce travail artisanal pour donner naissance à un <strong>navire immersif</strong>.</p>
               <h3>Sur les traces de la Bounty</h3><p>Partez sur les traces de la HMS Bounty, de son départ vers Tahiti jusqu’à l’épopée qui conduisit une partie de son équipage jusqu’à Pitcairn.</p><p>Dans la cabine du capitaine, les objets racontent leur propre histoire : carte, globe, loupe ou plume, chacun recèle un indice à découvrir. À vous de les manipuler, d’ouvrir les livres de bord et de reconstituer, au fil de vos découvertes, les grandes étapes de cette aventure maritime.</p>
               <a href="https://www.defense.gouv.fr/marine/400-ans-marine/400-ans-marine-nationale" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 20px; margin: clamp(24px,3vw,32px) 0 0; padding: 18px 20px; border: 2px solid #2b2b2b; text-decoration: none; color: #fff; transition: border-color .3s ease, background-color .3s ease" style-hover="border-color: var(--color-accent); background-color: #161616">
                 <img src="./assets/partners/marine-nationale-400-ans.png" alt="Label 400 ans de la Marine nationale" loading="lazy" decoding="async" style="height: 72px; width: auto; flex: none">
@@ -799,14 +799,14 @@ const EXPERIENCES = [
     galleryRatio: '4 / 3',
     gallery: [
       { src: './assets/img/bounty-logo.webp', alt: "Logo Man'O'AR BOUNTY sur fond noir, traversé par un rayon lumineux" },
-      { src: './assets/img/bounty-barre.webp', cap: 'Utilisez vos mains', alt: "La barre à roue du navire tourne, seule sur son plancher de pont" },
-      { src: './assets/img/bounty-secrets.webp', cap: 'Percez les secrets', alt: "Le globe céleste tourne devant les fenêtres de poupe de la cabine du capitaine" },
-      { src: './assets/img/bounty-tahiti.webp', cap: 'Revivez une épopée', alt: "Le souvenir de Tahiti se forme en nuage de points devant les fenêtres de poupe" },
+      { src: './assets/img/bounty-barre.webp', cap: 'Prenez la barre', alt: "La barre à roue du navire tourne, seule sur son plancher de pont" },
       { src: './assets/img/bounty-cloche.webp', cap: 'Sonnez le départ', alt: "La cloche du navire sonne sur le pont et les voiles se déploient" },
+      { src: './assets/img/bounty-tahiti.webp', cap: 'Revivez une épopée', alt: "Le souvenir de la Bounty sous voiles se forme en nuage de points devant les fenêtres de poupe, puis s'y défait" },
+      { src: './assets/img/bounty-secrets.webp', cap: 'Percez les secrets', alt: "Le globe céleste tourne devant les fenêtres de poupe de la cabine du capitaine" },
       { src: './assets/img/bounty-grade.webp', cap: 'Montez en grade', alt: "Un insigne doré se transforme dans la cabine du capitaine : grade de capitaine atteint" },
-      { src: './assets/img/bounty-poste.webp', cap: 'Poste de pilotage', alt: "Poste de pilotage augmenté : barre, cloche et caisses sur un plancher de pont" },
+      { src: './assets/img/bounty-poste.webp', cap: 'Poste de pilotage (AR)', alt: "Poste de pilotage augmenté : barre, cloche et caisses sur un plancher de pont" },
       { src: './assets/img/bounty-cabine.webp', cap: 'Grande cabine', alt: "La grande cabine de la Bounty, avec l'île de Pitcairn devant les fenêtres de poupe" },
-      { src: './assets/img/bounty-artisanat.webp', wide: true, ratio: '3 / 1', cap: 'Artisanat : des répliques assemblées à la main', alt: "Quatre plans de l'atelier : plan de pont, pont en bois, peinture d'une coque, détail de bastingage" }
+      { src: './assets/img/bounty-artisanat.webp', wide: true, ratio: '3 / 1', cap: 'Des répliques assemblées à la main', alt: "Quatre plans de l'atelier : plan de pont, pont en bois, peinture d'une coque, détail de bastingage" }
     ]
   },
   {
@@ -831,11 +831,15 @@ const EXPERIENCES = [
     meta: "Réalité virtuelle - Médiation culturelle",
     tagline: "Immersions en réalité virtuelle au Musée national de la Marine",
     image: './assets/img/musees-banniere.webp',
+    cardImage: './assets/img/musees-carte-mnm-manoar.webp',
     alt: "Vue immersive depuis le pont d'un navire, visuel de la Nuit européenne des musées",
+    cardAlt: "Logos du Musée national de la Marine et de Man'O'AR",
     gallery: [
+      { src: './assets/img/musees-loop-joueurs.webp', alt: "Un jeune joueur puis un visiteur en veste jaune, casques de réalité virtuelle sur la tête, en pleine partie dans une salle du musée" },
+      { src: './assets/img/musees-loop-jeu.webp', alt: "Dans le jeu en réalité virtuelle, un tir de canon frappe le navire Royal George" },
+      { src: './assets/img/musees-loop-jeu-pont.webp', alt: "Dans le jeu en réalité virtuelle, vue du pont du navire sous ses voiles" },
       { src: './assets/img/musees-porte-monumentale.webp', alt: "Porte monumentale du musée de la Marine éclairée de nuit" },
       { src: './assets/img/musees-public-dispositif.webp', alt: "Public découvrant le dispositif immersif dans une salle du musée de la Marine" },
-      { src: './assets/img/musees-visiteur-casque.webp', alt: "Jeune visiteur équipé d'un casque de réalité mixte devant la projection d'une carte ancienne" },
       { src: './assets/img/musees-casque-carte-ancienne.webp', alt: "Visiteuse équipée d'un casque de réalité mixte devant une carte ancienne projetée" },
       { src: './assets/img/musees-mediation-atelier.webp', alt: "Visiteurs traversant les salles du musée pendant la Nuit européenne des musées" },
       { src: './assets/img/musees-vue-salle.webp', alt: "Maquette de navire sous vitrine dans une salle du musée de la Marine" }
