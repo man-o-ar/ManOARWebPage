@@ -373,7 +373,6 @@ window.__resources = {
           <a href="#entreprise" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #193296; padding: 6px 0; border-bottom: 2px solid transparent" style-hover="border-bottom-color: var(--color-accent)">ENTREPRISE</a>
           <a href="#expertise" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #193296; padding: 6px 0; border-bottom: 2px solid transparent" style-hover="border-bottom-color: var(--color-accent)">Expertise</a>
           <a href="#experiences" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #193296; padding: 6px 0; border-bottom: 2px solid transparent" style-hover="border-bottom-color: var(--color-accent)">CRÉATIONS</a>
-          <a href="#reseaux" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #193296; padding: 6px 0; border-bottom: 2px solid transparent" style-hover="border-bottom-color: var(--color-accent)">Fil d'actus</a>
           <a href="#carte" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #193296; padding: 6px 0; border-bottom: 2px solid transparent" style-hover="border-bottom-color: var(--color-accent)">Où nous trouver</a>
           <a href="#contact" style="font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; background: var(--color-accent); color: #fff; padding: calc(11px + 0.02em) 18px calc(11px - 0.02em)" style-hover="background: var(--color-accent-600)">Contact</a>
         </nav>
@@ -391,7 +390,6 @@ window.__resources = {
         <a href="#entreprise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Entreprise</a>
         <a href="#expertise" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Expertise</a>
         <a href="#experiences" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Créations</a>
-        <a href="#reseaux" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Fil d'actus</a>
         <a href="#carte" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text); padding: clamp(15px,4vw,18px) clamp(20px,5vw,40px); border-bottom: 1px solid var(--color-divider)">Où nous trouver</a>
         <a href="#contact" onClick="{{ closeMenu }}" style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(13px,3.6vw,15px); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--color-accent); padding: calc(clamp(15px,4vw,18px) + 0.02em) clamp(20px,5vw,40px) calc(clamp(15px,4vw,18px) - 0.02em)">Contact</a>
       </nav>
@@ -590,7 +588,7 @@ window.__resources = {
     </div>
   </sc-if>
 
-  <section class="moar-chapter" id="reseaux" data-screen-label="Fil d'actus" style="position: relative; min-height: 100svh; background: var(--color-bg); color: var(--color-text); display: flex; flex-direction: column; justify-content: center; padding: clamp(96px,11vw,150px) clamp(20px,5vw,72px) clamp(56px,7vw,110px); border-top: 2px solid var(--color-divider)">
+  <section class="moar-chapter" id="reseaux" data-screen-label="Fil d'actus" style="position: relative; min-height: 100svh; background: var(--color-bg); color: var(--color-text); display: none; flex-direction: column; justify-content: center; padding: clamp(96px,11vw,150px) clamp(20px,5vw,72px) clamp(56px,7vw,110px); border-top: 2px solid var(--color-divider)">
     <div class="moar-seam" data-seam=""></div>
     <div style="max-width: 1440px; margin: 0 auto; width: 100%">
       <div data-anim="wipe" data-reveal="" style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px">
@@ -855,7 +853,6 @@ const CHAPTERS = [
   { id: 'entreprise', label: "entreprise" },
   { id: 'expertise', label: 'Expertise' },
   { id: 'experiences', label: 'Créations' },
-  { id: 'reseaux', label: "Fil d'actus" },
   { id: 'carte', label: 'Où nous trouver' },
   { id: 'contact', label: 'Contact' }
 ];
